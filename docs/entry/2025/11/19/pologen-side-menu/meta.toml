@@ -5,8 +5,8 @@ title = "ブログにサイドメニューを追加したよ！！"
 summary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだと…"
 indexSummary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだとSNS に投稿すると記事タイトルとか内容を一枚の画像にして共有してくれるあれある..."
 sourceSha256 = "c6917694a48384edc54f1e4b557b40761861d0eb3df61a98bb642a5a33cd8eb5"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "569eae02f1ba103dc5f427a67957df0b3b175e6968dd587fb647f76361f2b292"
 generatorVersion = 2
 tags = [ ]
 

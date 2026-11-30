@@ -5,8 +5,8 @@ title = "22年前に作ってた本番投入してた検索エンジン Yappod �
 summary = "その昔 iYappo という検索サイトがありまして、メインの方は Rast を導入したり最終形態は MySQL + Senna で作っていたんですが、別口の方も C でまるっと書いて色々やってたことが…"
 indexSummary = "その昔 iYappo という検索サイトがありまして、メインの方は Rast を導入したり最終形態は MySQL + Senna で作っていたんですが、別口の方も C でまるっと書いて色々やってたことがあったんですね。 メインとは違う方の実験としても自前で検索エンジンを書いて一般公..."
 sourceSha256 = "fd9c08fbd8a91436d80c0b1542acc7d873d85d8358853d237e9cb50506171748"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "76dc05673a4171160896952e8d578eb120be3070695b0f3425415836c5d588ad"
 generatorVersion = 2
 tags = [ ]
 

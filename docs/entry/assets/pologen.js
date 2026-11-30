@@ -1,4 +1,58 @@
+async function showRecentPosts(list) {
+  // Editor frames use the local feed supplied by Pologen, including before deployment.
+  let xml = list.dataset.localFeed;
+  if (xml === undefined) {
+    const response = await fetch(list.dataset.recentPosts);
+    if (!response.ok) return;
+    xml = await response.text();
+  }
+  if (!xml) return;
+  const feed = new DOMParser().parseFromString(xml, "application/xml");
+  const rows = document.createDocumentFragment();
+  const dateFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Tokyo", weekday: "short", day: "2-digit", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+  });
+  const feedUrl = new URL(list.dataset.recentPosts, document.baseURI);
+  const editorBase = list.dataset.editorBase ? new URL(list.dataset.editorBase) : null;
+  const currentUrl = list.dataset.currentUrl ? new URL(list.dataset.currentUrl, document.baseURI).href : "";
+  for (const item of feed.querySelectorAll("rss > channel > item")) {
+    const title = item.querySelector("title")?.textContent;
+    const href = item.querySelector("link")?.textContent?.trim();
+    if (!title || !href) continue;
+    let url;
+    try { url = new URL(href, feedUrl); } catch { continue; }
+    if (url.protocol !== "https:" && url.protocol !== "http:") continue;
+    const current = url.href === currentUrl;
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = url.href;
+    link.textContent = (current && list.dataset.draftTitle) || title;
+    link.className = current ? "block font-semibold text-white transition" : "block text-slate-300 hover:text-white transition";
+    if (current) link.setAttribute("aria-current", "page");
+    if (editorBase && url.origin === editorBase.origin && url.pathname.startsWith(editorBase.pathname)) {
+      const article = decodeURIComponent(url.pathname.slice(editorBase.pathname.length).replace(/\/$/, ""));
+      link.href = "/?article=" + encodeURIComponent(article);
+      link.target = "_top";
+    }
+    row.append(link);
+    const date = new Date(item.querySelector("pubDate")?.textContent || "");
+    if (Number.isFinite(date.getTime())) {
+      const time = document.createElement("time");
+      time.dateTime = date.toISOString();
+      time.textContent = dateFormat.format(date) + " JST";
+      time.className = "text-xs text-slate-500";
+      row.append(time);
+    }
+    rows.append(row);
+  }
+  if (rows.childElementCount) list.replaceChildren(rows);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  const recentPosts = document.querySelector("[data-recent-posts]");
+  if (recentPosts) showRecentPosts(recentPosts).catch(() => { /* Keep the article index link when the feed is unavailable. */ });
+
   const overlay = document.getElementById("pologen-image-overlay");
   const overlayImg = document.getElementById("pologen-image-overlay-img");
   const overlayClose = document.getElementById("pologen-image-overlay-close");

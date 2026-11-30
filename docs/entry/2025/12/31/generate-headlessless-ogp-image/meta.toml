@@ -5,8 +5,8 @@ title = "生成AI時代のOGP画像生成にはHeadless Browserは不要説"
 summary = "ここまでずっとBlog生成ツールの開発日誌ばっかだったけど、いい加減そろそろ普通のことでも描こうかと思って。 TL;DR なんだかんだで作るのが大変なOGP画像生成の実装を生成AIにやらせたら案外良い…"
 indexSummary = "ここまでずっとBlog生成ツールの開発日誌ばっかだったけど、いい加減そろそろ普通のことでも描こうかと思って。 TL;DR なんだかんだで作るのが大変なOGP画像生成の実装を生成AIにやらせたら案外良い感じに作れるかもね？と思いついて作ってみただけの日記。 OGP画像って作るのめん..."
 sourceSha256 = "168deb5b06d47a9f8f3a564ade89a041cabc2d6b42f3e603626949a0f3a62e2b"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "7695ce9f72a59d021792f89cc5b4dd98f11ce8bc252ab4303fd0a9c6b5ca9b8c"
 generatorVersion = 2
 tags = [ ]
 

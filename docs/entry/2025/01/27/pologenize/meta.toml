@@ -5,8 +5,8 @@ title = "とりあえずmd2blogかいた"
 summary = "IntelliJ AI Assistant さんに手伝ってもらって取り敢えずは markdown から HTML 作ってくれる君を作ったので安心。。 テンプレートエンジン使いたいけど取り敢えず kot…"
 indexSummary = "IntelliJ AI Assistant さんに手伝ってもらって取り敢えずは markdown から HTML 作ってくれる君を作ったので安心。。 テンプレートエンジン使いたいけど取り敢えず kotlinx で HTML 書いてます。 Markdown parser は変なのお..."
 sourceSha256 = "309d5176ce1dc255889fe12d2691fcf8cef6ec545778c8694ff02082230d76b7"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "ba95cff2c63c07cd62a39783549624da427e293ff22d6d64cc30894372a10204"
 generatorVersion = 2
 tags = [ ]
 

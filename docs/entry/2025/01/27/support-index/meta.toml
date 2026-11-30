@@ -5,8 +5,8 @@ title = "index.html と rss feed も生成できるようにした"
 summary = "一旦エントリーページを生成してトップページとフィード購読もできるようになった風味。 ちょっとコード雑すぎるから綺麗にせんとや。。。"
 indexSummary = "一旦エントリーページを生成してトップページとフィード購読もできるようになった風味。 ちょっとコード雑すぎるから綺麗にせんとや。。。"
 sourceSha256 = "3bf8d378e53ed6020f42287ed2752706235512d57ecee99bf26b0d98c25fcc63"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "48686c371ee17759ee30a8457d79ba379928d983443ca9bc16aa625ef94fa6cb"
 generatorVersion = 2
 tags = [ ]
 

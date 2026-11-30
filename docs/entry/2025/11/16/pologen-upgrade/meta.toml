@@ -5,8 +5,8 @@ title = "Pologen で Tailwind CSS & daisy UI を使うようにしたよ！ Temp
 summary = "JJUG CCC 2025 Fall に行って意識が高まってたので Pologen を色々と更新してたのでした。 大きな課題としては HTML Template を別ファイルにしたかった RSS Fe…"
 indexSummary = "JJUG CCC 2025 Fall に行って意識が高まってたので Pologen を色々と更新してたのでした。 大きな課題としては HTML Template を別ファイルにしたかった RSS Feed もちゃんとしたかった サイト情報とか著者情報がハードコーディングされすぎて..."
 sourceSha256 = "f474c084343f18c2ba5dd645d14972c1acb5bd679d3d7c37c7280bec74dbbaa7"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "5d9a9f5bca69e9e86604a5164996dd9db56285e07b64a458a2c7751ce679f1e5"
 generatorVersion = 2
 tags = [ ]
 

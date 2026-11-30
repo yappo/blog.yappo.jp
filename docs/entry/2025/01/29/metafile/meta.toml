@@ -5,8 +5,8 @@ title = "meta.toml を実装"
 summary = "index.md ファイルに更新日時とかを書くダルダル運用だったけど、新しく index.md を追加したことを検知して publish date を自動で付与するようにした。 ついでに update…"
 indexSummary = "index.md ファイルに更新日時とかを書くダルダル運用だったけど、新しく index.md を追加したことを検知して publish date を自動で付与するようにした。 ついでに update date も検知して更新できるようにしといた。これで更新あれば HTML 生成..."
 sourceSha256 = "757cef97f0128bb5b8827b4f72d984b48a5d80ab9939b3f3a4260ea1126c4b69"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "67b124f618a8fcf1a96781eb2000f48c92abfa1caef9d9dc2dcb33e5a087471d"
 generatorVersion = 2
 tags = [ ]
 

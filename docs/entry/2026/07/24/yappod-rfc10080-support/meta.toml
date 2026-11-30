@@ -5,8 +5,8 @@ title = "RF10080 の QUERY method を Yappod に実装しました"
 summary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 front server の検索APIなどが QUE…"
 indexSummary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くように残してありま..."
 sourceSha256 = "6e5629811507ddefcc363e6403ab2b90a4c5799fd619bb1665341774ded88ebb"
-renderConfigSha256 = "a6f85004fb7a98f0af2cd15daac18c844e9f5f355528129d803d4cd18cec48b6"
-navigationSha256 = "f13546b6d4aa9bed8eb39c7cfb0f1df2ae2a2b3fbf98d15ec2c972e8a577f17c"
+renderConfigSha256 = "b266c35770e9bc37cd8792af0a0aa2d0268b283e0df603237a30e2dd48867f94"
+navigationSha256 = "dead93d3e9f2f7badfe1260be4256246913a91d474da96f80a8ddb3605d8f227"
 generatorVersion = 2
 tags = [ ]
 
