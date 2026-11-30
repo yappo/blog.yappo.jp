@@ -67,13 +67,7 @@
                     [&_li>ul]:mt-2 [&_li>ol]:mt-2">
                     <p>ここまでずっとBlog生成ツールの開発日誌ばっかだったけど、いい加減そろそろ普通のことでも描こうかと思って。</p><h2 id="tl-dr">TL;DR</h2><p>なんだかんだで作るのが大変なOGP画像生成の実装を生成AIにやらせたら案外良い感じに作れるかもね？と思いついて作ってみただけの日記。</p><h2 id="ogp">OGP画像って作るのめんどいよね</h2><p>各種Webサイトの実装にあたってSNSでの拡散性を狙って Permalink のOGP画像をコンテンツの内容に合わせて自動生成したいという要求って結構あると思うんですよね。
 画像自動生成って結構どころかちゃんと作るとだいぶ面倒くさくて割と大変なんすよね、うっかりするとすぐメモリリークしちゃうし。。</p><p>メモリリークは置いといてもデザインとかフォントとか文字数とか色々レイアウト考えると、まーまーカロリー高い実装にはなる訳で、、</p><p>じゃあ HTML/CSS でデザイン組んでスクショ撮っちゃえば良い感じに作れるんじゃね？ってことで Headless Browser 使って全自動OGP画像システムを実装して運用してたりするんです。
-が、トラフィックが多いと大変になってくるのでクラスタ管理とかして快適なサービスを提供できるように努力してたりするんですよね。</p><h2 id="ogp-paas">OGP画像生成 PaaS とかあったら楽なのにねー</h2><p>ここ数年はNode.js とかで動かすなら<a href="https://vercel.com/docs/og-image-generation">@vercel/og</a>ってやつもあるらしいけどちゃんと調べておらずだけど、どんどん簡単になって欲しい。</p><p>PaaS で提供されるんなら CDN 対応とかも自動的にやってくれそうでめっちゃ良いよね。でも、個人で使うにはオーバーすぎるんかね？</p><h2 id="ogp-2">自家用OGP画像生成エンジンを作ってみた</h2><p>まぁ、そんなこんなで自分も自家用のBlogツール書いてるので、そろそろOGP画像欲しいなと思って作りだしたのでした。</p><p>作りだしたと言っても ChatGPT アプリと IntelliJ を連携しつつ、 GitHub の URL を ChatGPT に投げつけてから「このプロジェクトに OGP どうしたらいいん？」って聞いて、色々と相談した後に「じゃぁ、ここから先は Codex 君に書いてもらうからプロンプト作って！」と言って指示して出てきたプロンプトを Codex に投げたら出来たというところ。</p><p><button type="button" class="pologen-image-thumb block" data-full-src="./codex-ogg-prompt-1-full.png" data-alt="Codexプロンプト1">
-    <img src="./codex-ogg-prompt-1-thumb.png" alt="Codexプロンプト1" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"/>
-</button></p><h2 id="heading-8ce3c76184241bcd">そんな簡単にもいかず。。</h2><p>とはいえ、一発で出来たら文明すげえ！となるんですが、そこはうまくいかないのが世の常。。</p><p>なので、どこが悪いかをちょっとみながら基本的に ChatGPT に問題解決を丸投げしつつまずい点を直していきます。</p><p><button type="button" class="pologen-image-thumb block" data-full-src="./codex-ogp-prompt-2-full.png" data-alt="Codexプロンプト2">
-    <img src="./codex-ogp-prompt-2-thumb.png" alt="Codexプロンプト2" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"/>
-</button></p><p>徐々に徐々に、良い感じになっていきます。</p><h2 id="heading-afc495b6d5939266">やれたこと</h2><p>具体的にはどういうことをしていったかというと</p><ul><li>使用するフォントをユーザが好きなフォントを利用できるようにする</li><li>ユーザのアイコンを良い感じに配置する</li><li>色味や配置などもAIのセンスで良い感じにしてもらう</li></ul><p>などなどをしていった。</p><p>自前で書く時だるそうな点として</p><ul><li>フォント毎の幅を計算して適切に改行する</li><li>縦横の描画エリアに収まるように良い感じに配置する</li><li>別のフォントを指定したときにレイアウトが崩れるのをなんとかしてもらう</li></ul><p>みたいなところがだるいポイントなので、そこを全部考えて細かく調整して配置してくれたのでよかった。</p><p>以下のように、フォントを別のものに変えちゃうと若干微妙になるんだけど、それも ChatGPT の方に生成されたOGP画像を見せて要望を伝えて Codex に渡すプロンプトを書いてもらったら割と良い感じになった。</p><p><button type="button" class="pologen-image-thumb block" data-full-src="./ogp-hikaku-full.png" data-alt="before after ogps">
-    <img src="./ogp-hikaku-thumb.png" alt="before after ogps" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"/>
-</button></p><p>成果物としては<a href="https://github.com/yappo/Pologen/blob/main/src/main/kotlin/OGPGenerator.kt">OGPGenerator.kt</a>に置いてあります。</p><h2 id="heading-9b39f28736ee1a1d">やれそうなこと</h2><p>今回はサイト名、エントリタイトル、記事サマリー、著者アイコンの要素を入れるだけのものを作ってもらったんだけど、もっと細かい適切な指示を与えればめんどくさい描画処理のための実装をつくといてくれそうな気がする。</p><p>ちょっと凝った事やらせたいとなっても、細かい要望を伝えつつ実装してもらうと良い感じのOGP画像生成処理は誰でも作れそうですね。</p><h2 id="heading-929fef7d5619b96f">考えてないこと</h2><p>もろもろのぱふぉーまんす</p><h2 id="heading-7f7ad40ba94a2507">まとめ</h2><p>ということで、生成AIにOGP画像生成の処理を気軽に書いてもらったらそこそこ良い感じのものが出来ましたという話でした。</p><p>通常の Chat UI の生成AIに色々相談してプロンプト書いてもらってから実装に特化した生成AIに丸っと投げると割と良い感じで進むような気がしています。
+が、トラフィックが多いと大変になってくるのでクラスタ管理とかして快適なサービスを提供できるように努力してたりするんですよね。</p><h2 id="ogp-paas">OGP画像生成 PaaS とかあったら楽なのにねー</h2><p>ここ数年はNode.js とかで動かすなら<a href="https://vercel.com/docs/og-image-generation">@vercel/og</a>ってやつもあるらしいけどちゃんと調べておらずだけど、どんどん簡単になって欲しい。</p><p>PaaS で提供されるんなら CDN 対応とかも自動的にやってくれそうでめっちゃ良いよね。でも、個人で使うにはオーバーすぎるんかね？</p><h2 id="ogp-2">自家用OGP画像生成エンジンを作ってみた</h2><p>まぁ、そんなこんなで自分も自家用のBlogツール書いてるので、そろそろOGP画像欲しいなと思って作りだしたのでした。</p><p>作りだしたと言っても ChatGPT アプリと IntelliJ を連携しつつ、 GitHub の URL を ChatGPT に投げつけてから「このプロジェクトに OGP どうしたらいいん？」って聞いて、色々と相談した後に「じゃぁ、ここから先は Codex 君に書いてもらうからプロンプト作って！」と言って指示して出てきたプロンプトを Codex に投げたら出来たというところ。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./codex-ogg-prompt-1-full.png" data-alt="Codexプロンプト1"><img src="./codex-ogg-prompt-1-thumb.png" alt="Codexプロンプト1" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">Codexプロンプト1</figcaption></figure><h2 id="heading-8ce3c76184241bcd">そんな簡単にもいかず。。</h2><p>とはいえ、一発で出来たら文明すげえ！となるんですが、そこはうまくいかないのが世の常。。</p><p>なので、どこが悪いかをちょっとみながら基本的に ChatGPT に問題解決を丸投げしつつまずい点を直していきます。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./codex-ogp-prompt-2-full.png" data-alt="Codexプロンプト2"><img src="./codex-ogp-prompt-2-thumb.png" alt="Codexプロンプト2" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">Codexプロンプト2</figcaption></figure><p>徐々に徐々に、良い感じになっていきます。</p><h2 id="heading-afc495b6d5939266">やれたこと</h2><p>具体的にはどういうことをしていったかというと</p><ul><li>使用するフォントをユーザが好きなフォントを利用できるようにする</li><li>ユーザのアイコンを良い感じに配置する</li><li>色味や配置などもAIのセンスで良い感じにしてもらう</li></ul><p>などなどをしていった。</p><p>自前で書く時だるそうな点として</p><ul><li>フォント毎の幅を計算して適切に改行する</li><li>縦横の描画エリアに収まるように良い感じに配置する</li><li>別のフォントを指定したときにレイアウトが崩れるのをなんとかしてもらう</li></ul><p>みたいなところがだるいポイントなので、そこを全部考えて細かく調整して配置してくれたのでよかった。</p><p>以下のように、フォントを別のものに変えちゃうと若干微妙になるんだけど、それも ChatGPT の方に生成されたOGP画像を見せて要望を伝えて Codex に渡すプロンプトを書いてもらったら割と良い感じになった。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./ogp-hikaku-full.png" data-alt="before after ogps"><img src="./ogp-hikaku-thumb.png" alt="before after ogps" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">before after ogps</figcaption></figure><p>成果物としては<a href="https://github.com/yappo/Pologen/blob/main/src/main/kotlin/OGPGenerator.kt">OGPGenerator.kt</a>に置いてあります。</p><h2 id="heading-9b39f28736ee1a1d">やれそうなこと</h2><p>今回はサイト名、エントリタイトル、記事サマリー、著者アイコンの要素を入れるだけのものを作ってもらったんだけど、もっと細かい適切な指示を与えればめんどくさい描画処理のための実装をつくといてくれそうな気がする。</p><p>ちょっと凝った事やらせたいとなっても、細かい要望を伝えつつ実装してもらうと良い感じのOGP画像生成処理は誰でも作れそうですね。</p><h2 id="heading-929fef7d5619b96f">考えてないこと</h2><p>もろもろのぱふぉーまんす</p><h2 id="heading-7f7ad40ba94a2507">まとめ</h2><p>ということで、生成AIにOGP画像生成の処理を気軽に書いてもらったらそこそこ良い感じのものが出来ましたという話でした。</p><p>通常の Chat UI の生成AIに色々相談してプロンプト書いてもらってから実装に特化した生成AIに丸っと投げると割と良い感じで進むような気がしています。
 というか、さらに脳みそを使わずに生成AIに丸投げできるというだけなのかもしれない。
 まぁ、だんだん埒があかなくなるんで最終的にはコード読んでマジレスするとかはしなきゃなんで文明はまだまだ未発展です。</p><p>お手軽さでいうと HTML/CSS に勝てるかというと怪しいけど、、、</p>
                 </div>
@@ -90,6 +84,63 @@
                                 <a href="https://x.com/yappo" class="text-white font-semibold hover:text-slate-200 transition">Yappo</a>
                             </div>
                         </div>
+                    </div>
+                </div>
+                
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <h3 class="card-title text-white text-base">Recent posts</h3>
+                        <ul class="space-y-2 text-sm" data-recent-posts="https://blog.yappo.jp/feed.xml" data-current-url="https://blog.yappo.jp/entry/2025/12/31/generate-headlessless-ogp-image/">
+                            <li><a href="https://blog.yappo.jp/" class="text-slate-300 hover:text-white">記事一覧へ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <h3 class="card-title text-white text-base">Links</h3>
+                        <ul class="space-y-2 text-sm">
+                        
+                            <li>
+                                <a href="https://github.com/yappo" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">GitHub</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://x.com/yappo" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">X</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://github.com/yappo/Pologen" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Pologen</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://github.com/yappo/blog.yappo.jp" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Blog repository</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://yappo-profile.yappogpt.chatgpt.site/" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Portfolio</a>
+                            </li>
+                        
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <h3 class="card-title text-white text-base">RSS</h3>
+                        <a href="https://blog.yappo.jp/feed.xml" class="text-slate-300 hover:text-white transition text-sm">Subscribe</a>
+                    </div>
+                </div>
+                
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <a
+                            href="https://x.com/intent/post?text=YappoLogs2+-+%E7%94%9F%E6%88%90AI%E6%99%82%E4%BB%A3%E3%81%AEOGP%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90%E3%81%AB%E3%81%AFHeadless+Browser%E3%81%AF%E4%B8%8D%E8%A6%81%E8%AA%AC%20https%3A%2F%2Fblog.yappo.jp%2Fentry%2F2025%2F12%2F31%2Fgenerate-headlessless-ogp-image%2F"
+                            target="_blank"
+                            rel="noopener"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-black px-4 py-3 text-white text-xs font-semibold tracking-wide hover:bg-slate-900 transition focus-visible:outline focus-visible:outline-slate-300 w-full"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4"><path fill="currentColor" d="M18.244 2h3.308l-7.227 8.26L22 22h-6.843l-4.56-6.11L5.406 22H2.095l7.73-8.836L2 2h6.99l4.117 5.572zm-1.16 17.94h1.833L7.084 3.973H5.117z"/></svg>
+                            Share on X
+                        </a>
                     </div>
                 </div>
                 
@@ -156,63 +207,6 @@
                             </ul>
                         </div>
                     </div>
-                
-                <div class="card bg-slate-900/60 border border-slate-800">
-                    <div class="card-body">
-                        <h3 class="card-title text-white text-base">Recent posts</h3>
-                        <ul class="space-y-2 text-sm" data-recent-posts="https://blog.yappo.jp/feed.xml" data-current-url="https://blog.yappo.jp/entry/2025/12/31/generate-headlessless-ogp-image/">
-                            <li><a href="https://blog.yappo.jp/" class="text-slate-300 hover:text-white">記事一覧へ</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card bg-slate-900/60 border border-slate-800">
-                    <div class="card-body">
-                        <h3 class="card-title text-white text-base">Links</h3>
-                        <ul class="space-y-2 text-sm">
-                        
-                            <li>
-                                <a href="https://github.com/yappo" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">GitHub</a>
-                            </li>
-                        
-                            <li>
-                                <a href="https://x.com/yappo" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">X</a>
-                            </li>
-                        
-                            <li>
-                                <a href="https://github.com/yappo/Pologen" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Pologen</a>
-                            </li>
-                        
-                            <li>
-                                <a href="https://github.com/yappo/blog.yappo.jp" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Blog repository</a>
-                            </li>
-                        
-                            <li>
-                                <a href="https://yappo-profile.yappogpt.chatgpt.site/" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Portfolio</a>
-                            </li>
-                        
-                        </ul>
-                    </div>
-                </div>
-                <div class="card bg-slate-900/60 border border-slate-800">
-                    <div class="card-body">
-                        <h3 class="card-title text-white text-base">RSS</h3>
-                        <a href="https://blog.yappo.jp/feed.xml" class="text-slate-300 hover:text-white transition text-sm">Subscribe</a>
-                    </div>
-                </div>
-                
-                <div class="card bg-slate-900/60 border border-slate-800">
-                    <div class="card-body">
-                        <a
-                            href="https://x.com/intent/post?text=YappoLogs2+-+%E7%94%9F%E6%88%90AI%E6%99%82%E4%BB%A3%E3%81%AEOGP%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90%E3%81%AB%E3%81%AFHeadless+Browser%E3%81%AF%E4%B8%8D%E8%A6%81%E8%AA%AC%20https%3A%2F%2Fblog.yappo.jp%2Fentry%2F2025%2F12%2F31%2Fgenerate-headlessless-ogp-image%2F"
-                            target="_blank"
-                            rel="noopener"
-                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-black px-4 py-3 text-white text-xs font-semibold tracking-wide hover:bg-slate-900 transition focus-visible:outline focus-visible:outline-slate-300 w-full"
-                        >
-                            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4"><path fill="currentColor" d="M18.244 2h3.308l-7.227 8.26L22 22h-6.843l-4.56-6.11L5.406 22H2.095l7.73-8.836L2 2h6.99l4.117 5.572zm-1.16 17.94h1.833L7.084 3.973H5.117z"/></svg>
-                            Share on X
-                        </a>
-                    </div>
-                </div>
                 
             </aside>
         </div>

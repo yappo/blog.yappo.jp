@@ -5,7 +5,7 @@ title = "config.toml を実装したよ"
 summary = "各種ファイルパスをコードに書いてたのを外に出そうと思って早一ヶ月、ようやく実装した。 documentRootPath = \"docs/entry\" blogTopUrl = \"https://blo…"
 indexSummary = "各種ファイルパスをコードに書いてたのを外に出そうと思って早一ヶ月、ようやく実装した。 documentRootPath = \"docs/entry\"\nblogTopUrl = \"https://blog.yappo.jp/\"\ndocumentBaseUrl = \"https://..."
 sourceSha256 = "20c026e2e69831ca5fab9a5ac19a521ab61440e2eabbf9ab84776e64b07ff87e"
-renderConfigSha256 = "4429de721d0800872b04c504756303b47ece3cc1bc19ac71508e36575d9b360b"
+renderConfigSha256 = "749ac8d70bb832b594d62a3325ecc798fa676a3b244bbff2f7dcd692fe9878c7"
 navigationSha256 = "be796f2f78ea5bb5a947d7d51717ef9548f7fbdda492826c26d5dd97ff4d1232"
 generatorVersion = 2
 tags = [ ]

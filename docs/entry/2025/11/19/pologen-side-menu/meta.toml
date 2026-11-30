@@ -1,11 +1,11 @@
 publishDate = "2025-11-19 06:25:45"
 updateDate = "2025-11-24 20:05:34"
-bodyMd5 = "cae4074371c77c838d79ed1c12a9f9624c505c11c6766f1eab847dd15db6ab32"
+bodyMd5 = "a4109a40f055da81aa5fba6f7478d089680e079518373a426670464d71709ab5"
 title = "ブログにサイドメニューを追加したよ！！"
 summary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだと…"
 indexSummary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだとSNS に投稿すると記事タイトルとか内容を一枚の画像にして共有してくれるあれある..."
 sourceSha256 = "c6917694a48384edc54f1e4b557b40761861d0eb3df61a98bb642a5a33cd8eb5"
-renderConfigSha256 = "4429de721d0800872b04c504756303b47ece3cc1bc19ac71508e36575d9b360b"
+renderConfigSha256 = "456fe98dd7718a731c78a18501b219e6a23508fc888d04c7f6083f6e4f070003"
 navigationSha256 = "569eae02f1ba103dc5f427a67957df0b3b175e6968dd587fb647f76361f2b292"
 generatorVersion = 2
 tags = [ ]

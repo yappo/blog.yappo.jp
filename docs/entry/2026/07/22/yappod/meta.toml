@@ -1,11 +1,11 @@
 publishDate = "2026-07-22 11:39:10"
 updateDate = "2026-07-22 11:47:30"
-bodyMd5 = "9b20065771d6439d4b44272a172c0e960d4c150a318fbe155852d74ea0fb2f15"
+bodyMd5 = "7c82d9c667f0a9a4509172e8a4284331560c87b723e01a8673ea2610bf890124"
 title = "22年前に作ってた本番投入してた検索エンジン Yappod を大AI時代の今風に作り替えてる話"
 summary = "その昔 iYappo という検索サイトがありまして、メインの方は Rast を導入したり最終形態は MySQL + Senna で作っていたんですが、別口の方も C でまるっと書いて色々やってたことが…"
 indexSummary = "その昔 iYappo という検索サイトがありまして、メインの方は Rast を導入したり最終形態は MySQL + Senna で作っていたんですが、別口の方も C でまるっと書いて色々やってたことがあったんですね。 メインとは違う方の実験としても自前で検索エンジンを書いて一般公..."
 sourceSha256 = "fd9c08fbd8a91436d80c0b1542acc7d873d85d8358853d237e9cb50506171748"
-renderConfigSha256 = "4429de721d0800872b04c504756303b47ece3cc1bc19ac71508e36575d9b360b"
+renderConfigSha256 = "456fe98dd7718a731c78a18501b219e6a23508fc888d04c7f6083f6e4f070003"
 navigationSha256 = "76dc05673a4171160896952e8d578eb120be3070695b0f3425415836c5d588ad"
 generatorVersion = 2
 tags = [ ]

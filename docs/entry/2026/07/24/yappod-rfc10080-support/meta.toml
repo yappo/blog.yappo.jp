@@ -1,11 +1,11 @@
 publishDate = "2026-07-24 01:34:02"
 updateDate = "2026-07-24 01:34:02"
-bodyMd5 = "1956ca44197bedc4d4e3bdb47a4dcfb948fa39cb6f5a6d86b088cda5aa2938d5"
+bodyMd5 = "13114613f94b8f365c0f30273521bb0c2daf02767f3b8f909e006f68ba0d871b"
 title = "RF10080 の QUERY method を Yappod に実装しました"
-summary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 front server の検索APIなどが QUE…"
-indexSummary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くように残してありま..."
+summary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 img.png front server の検索AP…"
+indexSummary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 img.png front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くよ..."
 sourceSha256 = "6e5629811507ddefcc363e6403ab2b90a4c5799fd619bb1665341774ded88ebb"
-renderConfigSha256 = "4429de721d0800872b04c504756303b47ece3cc1bc19ac71508e36575d9b360b"
+renderConfigSha256 = "456fe98dd7718a731c78a18501b219e6a23508fc888d04c7f6083f6e4f070003"
 navigationSha256 = "dead93d3e9f2f7badfe1260be4256246913a91d474da96f80a8ddb3605d8f227"
 generatorVersion = 2
 tags = [ ]

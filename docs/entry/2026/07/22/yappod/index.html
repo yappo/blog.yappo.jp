@@ -66,9 +66,7 @@
                     [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:pl-6 [&_ol>li]:my-2
                     [&_li>ul]:mt-2 [&_li>ol]:mt-2">
                     <p>その昔 iYappo という検索サイトがありまして、メインの方は Rast を導入したり最終形態は MySQL + Senna で作っていたんですが、別口の方も C でまるっと書いて色々やってたことがあったんですね。</p><p>メインとは違う方の実験としても自前で検索エンジンを書いて<a href="https://web.archive.org/web/20040527031650/http://tech.yappo.jp/">一般公開</a>していたりしてたんですが、色々あって放置して<a href="http://github.com/yappo/yappod/">とりあえずGitHub</a>にだけ移してたという感じ。</p><p>今も当時の様子が現代に伝わる情報としては<a href="http://lc.linux.or.jp/lc2005/03.html">Linux Conference 2005</a>の<a href="https://web.archive.org/web/20060718045653/http://wiki.fdiary.net/kazuhiko/?lc2005-bof">全文検索BOF</a>で<a href="https://web.archive.org/web/20060908140209/http://tech.yappo.jp/docs/LinuxConference2005.pdf">発表した資料</a>などがあったりします。</p><h2 id="llm">LLM っていいですね</h2><p>ここ数年で LLM 使ったら大体なんでも作れるようになってきてる。そう、思いついて作れる！と思ったものは多分何でも作れる。
-LLM を使うのに必要なお金さえ払えたらあとは人間の時間と発想する能力さえあれば本当に何でも作れる。</p><p>そういった時代になったのが今です。いい時代ですね。</p><p>そんなこともあって20年以上前に作って放置してた検索エンジンを今風にブラッシュアップしてみることにしてみたのでした。</p><h2 id="yappod">Yappod とは</h2><p>Cで書かれた全文検索エンジンソフトウェアです。</p><p>特徴としては</p><ul><li>インデックスのメインストレージは BerkeleyDB を使ってる</li><li>よくある普通の N-Gram 検索</li><li>自ノードで保持してるインデックスを検索する yappod_core と、それらを集約してユーザ側のアプリとの BFF になる yappod_front がある</li><li>基本的にインデックスは全部作って入れ替える感じで更新処理はあんまり考えてない</li></ul><p>といった形のものでした。 yappod 単独の仕様はこんな感じですが、 Web サイトを自律的に収集する web crowler やページごとの関係値や iYappo 側のスコア情報などを加味したスコアリング処理などを別口でつけてたけど、公開されてるものには含めてないのでオーパーツ化しています。</p><h2 id="yappod2">Yappod2 を作ってる</h2><p>本題ですが、上記の22年以上前の検索エンジンですが令和の大AI時代に合わせて現代風の検索エンジンとしてリフォームしているのが<a href="https://github.com/yappo/yappod2">Yappod2</a>となっています。</p><p>特徴としては</p><ul><li>yappod_core, yappod_front の構成は維持</li><li>ストレージは独自形式を採用</li><li>ベクトル検索に対応<ul><li>通常のキーワード検索とベクトル検索を並列処理してスコアリングする</li></ul></li><li>RAG として LLM に渡すためのデータセットを返せる</li><li>インデックスのコンパクションツール追加</li><li><a href="https://github.com/yappo/yappod2/tree/main/docs">充実したドキュメント！</a></li><li><a href="https://github.com/yappo/yappod2/tree/main/examples">充実したリファレンス実装！</a><ul><li>local file からインデックスを生成します</li><li>Wikipedia data からインデックスを生成します</li><li>各種検索機能を試すための Web アプリを起動できます</li></ul></li></ul><p>などなどがあります。どうやら現在の設計だと yappod_front から使えるのが1個の yappod_core だけだったりと若干分散性能無くなったけど、それはおいおい。。</p><p>サンプルの Web 実装では、ベクトル検索やら文書で検索して検索結果として Google の AI モードのような AI が回答を出してくれる感じの UX を提供しています。回答生成の精度がなんか怪しいのでもうちょいチューニングしたいところ。</p><p>Wikipedia から1万件の戦国時代カテゴリのページのフル本文を収集して768次元のベクトルインデックスを作ったらだいたい1.7GBくらいのインデックスになります。</p><p><button type="button" class="pologen-image-thumb block" data-full-src="./index-du-full.png" data-alt="img.png">
-    <img src="./index-du-thumb.png" alt="img.png" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"/>
-</button></p><h2 id="local-llm-yappod2">Local LLM でも Yappod2 の機能が試せます</h2><p>自分の場合だと MacBook Air M4 に 32GB メモリ積んでて LM Studio で Local LLM を試すことを良くやってるんですが、 EmbeddingGemma を入れて Yappod のインデックス用のベクトルを作ったり、キーワード検索で使うベクトルを作らせるなどやっても、だいぶ早くベクトル生成できてる感じです。</p><p>RAG を LLM に渡して回答を作らせるところは Gemma4-26B-A4B でやってるけど、推論は早いけど出力がまあ律速ですね。。
+LLM を使うのに必要なお金さえ払えたらあとは人間の時間と発想する能力さえあれば本当に何でも作れる。</p><p>そういった時代になったのが今です。いい時代ですね。</p><p>そんなこともあって20年以上前に作って放置してた検索エンジンを今風にブラッシュアップしてみることにしてみたのでした。</p><h2 id="yappod">Yappod とは</h2><p>Cで書かれた全文検索エンジンソフトウェアです。</p><p>特徴としては</p><ul><li>インデックスのメインストレージは BerkeleyDB を使ってる</li><li>よくある普通の N-Gram 検索</li><li>自ノードで保持してるインデックスを検索する yappod_core と、それらを集約してユーザ側のアプリとの BFF になる yappod_front がある</li><li>基本的にインデックスは全部作って入れ替える感じで更新処理はあんまり考えてない</li></ul><p>といった形のものでした。 yappod 単独の仕様はこんな感じですが、 Web サイトを自律的に収集する web crowler やページごとの関係値や iYappo 側のスコア情報などを加味したスコアリング処理などを別口でつけてたけど、公開されてるものには含めてないのでオーパーツ化しています。</p><h2 id="yappod2">Yappod2 を作ってる</h2><p>本題ですが、上記の22年以上前の検索エンジンですが令和の大AI時代に合わせて現代風の検索エンジンとしてリフォームしているのが<a href="https://github.com/yappo/yappod2">Yappod2</a>となっています。</p><p>特徴としては</p><ul><li>yappod_core, yappod_front の構成は維持</li><li>ストレージは独自形式を採用</li><li>ベクトル検索に対応<ul><li>通常のキーワード検索とベクトル検索を並列処理してスコアリングする</li></ul></li><li>RAG として LLM に渡すためのデータセットを返せる</li><li>インデックスのコンパクションツール追加</li><li><a href="https://github.com/yappo/yappod2/tree/main/docs">充実したドキュメント！</a></li><li><a href="https://github.com/yappo/yappod2/tree/main/examples">充実したリファレンス実装！</a><ul><li>local file からインデックスを生成します</li><li>Wikipedia data からインデックスを生成します</li><li>各種検索機能を試すための Web アプリを起動できます</li></ul></li></ul><p>などなどがあります。どうやら現在の設計だと yappod_front から使えるのが1個の yappod_core だけだったりと若干分散性能無くなったけど、それはおいおい。。</p><p>サンプルの Web 実装では、ベクトル検索やら文書で検索して検索結果として Google の AI モードのような AI が回答を出してくれる感じの UX を提供しています。回答生成の精度がなんか怪しいのでもうちょいチューニングしたいところ。</p><p>Wikipedia から1万件の戦国時代カテゴリのページのフル本文を収集して768次元のベクトルインデックスを作ったらだいたい1.7GBくらいのインデックスになります。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./index-du-full.png" data-alt="img.png"><img src="./index-du-thumb.png" alt="img.png" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">img.png</figcaption></figure><h2 id="local-llm-yappod2">Local LLM でも Yappod2 の機能が試せます</h2><p>自分の場合だと MacBook Air M4 に 32GB メモリ積んでて LM Studio で Local LLM を試すことを良くやってるんですが、 EmbeddingGemma を入れて Yappod のインデックス用のベクトルを作ったり、キーワード検索で使うベクトルを作らせるなどやっても、だいぶ早くベクトル生成できてる感じです。</p><p>RAG を LLM に渡して回答を作らせるところは Gemma4-26B-A4B でやってるけど、推論は早いけど出力がまあ律速ですね。。
 LMX よりも GGUF のが早かった気がするけど LMX のチューニングちゃんとできてないせいかもしれない。。</p><p>一応使ってる時のデモ動画として以下のような感じです。 GUFF のが10秒くらいで回答生成できてたが。。(これはLMX)</p><video src="yappod2-demo.mov" controls playsinline preload="metadata" style="width: 100%; height: auto;">
   [yappod2-demo.mov](yappod2-demo.mov)
 </video>
@@ -90,46 +88,6 @@ LMX よりも GGUF のが早かった気がするけど LMX のチューニン�
                         </div>
                     </div>
                 </div>
-                
-                
-                    <div data-testid="toc-card" class="card bg-slate-900/60 border border-slate-800 lg:sticky lg:top-4">
-                        <div class="card-body">
-                            <h3 class="card-title text-white text-base">Table of contents</h3>
-                            <ul class="menu bg-transparent text-sm text-slate-300">
-                            
-                                
-                                    <li>
-                                        <a href="#llm" class="pologen-toc-link">LLM っていいですね</a>
-                                    </li>
-                                
-                            
-                                
-                                    <li>
-                                        <a href="#yappod" class="pologen-toc-link">Yappod とは</a>
-                                    </li>
-                                
-                            
-                                
-                                    <li>
-                                        <a href="#yappod2" class="pologen-toc-link">Yappod2 を作ってる</a>
-                                    </li>
-                                
-                            
-                                
-                                    <li>
-                                        <a href="#local-llm-yappod2" class="pologen-toc-link">Local LLM でも Yappod2 の機能が試せます</a>
-                                    </li>
-                                
-                            
-                                
-                                    <li>
-                                        <a href="#heading-9b5f4f58925037e8" class="pologen-toc-link">いまこんなことをする意味</a>
-                                    </li>
-                                
-                            
-                            </ul>
-                        </div>
-                    </div>
                 
                 <div class="card bg-slate-900/60 border border-slate-800">
                     <div class="card-body">
@@ -187,6 +145,46 @@ LMX よりも GGUF のが早かった気がするけど LMX のチューニン�
                         </a>
                     </div>
                 </div>
+                
+                
+                    <div data-testid="toc-card" class="card bg-slate-900/60 border border-slate-800 lg:sticky lg:top-4">
+                        <div class="card-body">
+                            <h3 class="card-title text-white text-base">Table of contents</h3>
+                            <ul class="menu bg-transparent text-sm text-slate-300">
+                            
+                                
+                                    <li>
+                                        <a href="#llm" class="pologen-toc-link">LLM っていいですね</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#yappod" class="pologen-toc-link">Yappod とは</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#yappod2" class="pologen-toc-link">Yappod2 を作ってる</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#local-llm-yappod2" class="pologen-toc-link">Local LLM でも Yappod2 の機能が試せます</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#heading-9b5f4f58925037e8" class="pologen-toc-link">いまこんなことをする意味</a>
+                                    </li>
+                                
+                            
+                            </ul>
+                        </div>
+                    </div>
                 
             </aside>
         </div>

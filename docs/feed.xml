@@ -15,7 +15,7 @@
                 <link>https://blog.yappo.jp/entry/2026/07/24/yappod-rfc10080-support/</link>
                 <description/>
                 <content:encoded>
-これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くように残してありま...
+これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 img.png front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くよ...
                 </content:encoded>
                 <pubDate>Thu, 23 Jul 2026 16:34:02 GMT</pubDate>
                 <guid>https://blog.yappo.jp/entry/2026/07/24/yappod-rfc10080-support/</guid>

@@ -10,13 +10,13 @@
 
     <meta property="og:title" content="RF10080 の QUERY method を Yappod に実装しました"/>
     
-        <meta property="og:description" content="これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 front server の検索APIなどが QUE…"/>
+        <meta property="og:description" content="これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 img.png front server の検索AP…"/>
     
     <meta property="og:image" content="https://blog.yappo.jp/entry/2026/07/24/yappod-rfc10080-support/ogp.png"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="RF10080 の QUERY method を Yappod に実装しました"/>
     
-        <meta name="twitter:description" content="これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 front server の検索APIなどが QUE…"/>
+        <meta name="twitter:description" content="これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 img.png front server の検索AP…"/>
     
     <meta name="twitter:image" content="https://blog.yappo.jp/entry/2026/07/24/yappod-rfc10080-support/ogp.png"/>
 
@@ -65,9 +65,7 @@
                     [&_ul]:list-disc [&_ul]:list-outside [&_ul]:pl-6 [&_ul>li]:my-2
                     [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:pl-6 [&_ol>li]:my-2
                     [&_li>ul]:mt-2 [&_li>ol]:mt-2">
-                    <p>これといって強い意志は無かったんですが先月<a href="https://datatracker.ietf.org/doc/html/rfc10008">RFC10080</a>が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。</p><p><button type="button" class="pologen-image-thumb block" data-full-src="./query-method-request-full.png" data-alt="img.png">
-    <img src="./query-method-request-thumb.png" alt="img.png" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"/>
-</button></p><p>front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くように残してあります。</p><h2 id="heading-3e881f97e4cf5358">内部通信も変更</h2><p>yappod は frontend server と backend server の二段構えになっていて、元々は index を受け持ってる backend server を複数台並べて分散処理ができるような設計だったんですが</p><p>どういうわけか Yappod2 にしていく過程で Codex が「いったん分散構成外しとこ？」とか提案してきたり</p><p>旧 yappod は front &lt;-&gt; core の通信が simple text だったんだけど、 Codex が「バイナリ通信ベースのが堅牢で早いぜ！」みたいな提案をするもんだからホイホイおっけーだしてしまって</p><p>なんで front/core で別れてるんだかわからない独自プロトコルになってたんです。 AI の提案をホイホイ聞いてちゃダメですね。</p><p>元々は front/core を分離してスケールアウトしやすくしたいというのもあって、 front &lt;-&gt; core の通信も独自バイナリから HTTP/1.1 に変更しました。ついでに QUERY method で検索するように。</p><p>現状としてはアプリ側から直接 core 叩いても良いっていうか front がいるだけオーバヘッドあるけど、重めな core node を水平/垂直で並べて front と core の間に load balancer 入れて分散。
+                    <p>これといって強い意志は無かったんですが先月<a href="https://datatracker.ietf.org/doc/html/rfc10008">RFC10080</a>が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./query-method-request-full.png" data-alt="img.png"><img src="./query-method-request-thumb.png" alt="img.png" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">img.png</figcaption></figure><p>front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くように残してあります。</p><h2 id="heading-3e881f97e4cf5358">内部通信も変更</h2><p>yappod は frontend server と backend server の二段構えになっていて、元々は index を受け持ってる backend server を複数台並べて分散処理ができるような設計だったんですが</p><p>どういうわけか Yappod2 にしていく過程で Codex が「いったん分散構成外しとこ？」とか提案してきたり</p><p>旧 yappod は front &lt;-&gt; core の通信が simple text だったんだけど、 Codex が「バイナリ通信ベースのが堅牢で早いぜ！」みたいな提案をするもんだからホイホイおっけーだしてしまって</p><p>なんで front/core で別れてるんだかわからない独自プロトコルになってたんです。 AI の提案をホイホイ聞いてちゃダメですね。</p><p>元々は front/core を分離してスケールアウトしやすくしたいというのもあって、 front &lt;-&gt; core の通信も独自バイナリから HTTP/1.1 に変更しました。ついでに QUERY method で検索するように。</p><p>現状としてはアプリ側から直接 core 叩いても良いっていうか front がいるだけオーバヘッドあるけど、重めな core node を水平/垂直で並べて front と core の間に load balancer 入れて分散。
 さらに front 側も複数にして。。みたいなスケールアウトしやすくしとこう。という感じで刷新しときました。</p><h2 id="heading-8ee3c42cfbb249ce">とはいえ</h2><p>そんなスケールアウトしまくる用途で使われる気がしないけど、趣味なんで。。</p><p>あと RFC を元に AI に作らせると手戻り全然なくって便利ですね。 RFC はやっぱすごい。</p>
                 </div>
             </article>
@@ -85,28 +83,6 @@
                         </div>
                     </div>
                 </div>
-                
-                
-                    <div data-testid="toc-card" class="card bg-slate-900/60 border border-slate-800 lg:sticky lg:top-4">
-                        <div class="card-body">
-                            <h3 class="card-title text-white text-base">Table of contents</h3>
-                            <ul class="menu bg-transparent text-sm text-slate-300">
-                            
-                                
-                                    <li>
-                                        <a href="#heading-3e881f97e4cf5358" class="pologen-toc-link">内部通信も変更</a>
-                                    </li>
-                                
-                            
-                                
-                                    <li>
-                                        <a href="#heading-8ee3c42cfbb249ce" class="pologen-toc-link">とはいえ</a>
-                                    </li>
-                                
-                            
-                            </ul>
-                        </div>
-                    </div>
                 
                 <div class="card bg-slate-900/60 border border-slate-800">
                     <div class="card-body">
@@ -164,6 +140,28 @@
                         </a>
                     </div>
                 </div>
+                
+                
+                    <div data-testid="toc-card" class="card bg-slate-900/60 border border-slate-800 lg:sticky lg:top-4">
+                        <div class="card-body">
+                            <h3 class="card-title text-white text-base">Table of contents</h3>
+                            <ul class="menu bg-transparent text-sm text-slate-300">
+                            
+                                
+                                    <li>
+                                        <a href="#heading-3e881f97e4cf5358" class="pologen-toc-link">内部通信も変更</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#heading-8ee3c42cfbb249ce" class="pologen-toc-link">とはいえ</a>
+                                    </li>
+                                
+                            
+                            </ul>
+                        </div>
+                    </div>
                 
             </aside>
         </div>

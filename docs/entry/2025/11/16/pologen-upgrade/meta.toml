@@ -1,11 +1,11 @@
 publishDate = "2025-11-17 21:55:22"
 updateDate = "2025-11-24 20:05:34"
-bodyMd5 = "6c0a805cf8e61bfad36c2a017416a945b2712ac64ad81a2a38540ca8c2d388d1"
+bodyMd5 = "039da7efe998d20b16fcda729b58fd7b2e3c16a1f25068ea3e7230bc07522cff"
 title = "Pologen で Tailwind CSS & daisy UI を使うようにしたよ！ Template Engine も変えたよ！！"
 summary = "JJUG CCC 2025 Fall に行って意識が高まってたので Pologen を色々と更新してたのでした。 大きな課題としては HTML Template を別ファイルにしたかった RSS Fe…"
 indexSummary = "JJUG CCC 2025 Fall に行って意識が高まってたので Pologen を色々と更新してたのでした。 大きな課題としては HTML Template を別ファイルにしたかった RSS Feed もちゃんとしたかった サイト情報とか著者情報がハードコーディングされすぎて..."
 sourceSha256 = "f474c084343f18c2ba5dd645d14972c1acb5bd679d3d7c37c7280bec74dbbaa7"
-renderConfigSha256 = "4429de721d0800872b04c504756303b47ece3cc1bc19ac71508e36575d9b360b"
+renderConfigSha256 = "456fe98dd7718a731c78a18501b219e6a23508fc888d04c7f6083f6e4f070003"
 navigationSha256 = "5d9a9f5bca69e9e86604a5164996dd9db56285e07b64a458a2c7751ce679f1e5"
 generatorVersion = 2
 tags = [ ]
