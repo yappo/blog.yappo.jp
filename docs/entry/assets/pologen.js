@@ -32,7 +32,7 @@ async function showRecentPosts(list) {
     if (current) link.setAttribute("aria-current", "page");
     if (editorBase && url.origin === editorBase.origin && url.pathname.startsWith(editorBase.pathname)) {
       const article = decodeURIComponent(url.pathname.slice(editorBase.pathname.length).replace(/\/$/, ""));
-      link.href = "/?article=" + encodeURIComponent(article);
+      link.href = (list.dataset.editorOrigin || "") + "/?article=" + encodeURIComponent(article);
       link.target = "_top";
     }
     row.append(link);
