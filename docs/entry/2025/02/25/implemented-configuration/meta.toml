@@ -1,14 +1,14 @@
 publishDate = "2025-02-25 22:22:48"
-updateDate = "2025-02-25 22:22:48"
+updateDate = "2026-11-30 23:16:01"
 bodyMd5 = "546fb35438b2c61c373e90140b8931be3dc58a2bad4f74c30a63f9d26cb78a52"
 title = "config.toml を実装したよ"
 summary = "各種ファイルパスをコードに書いてたのを外に出そうと思って早一ヶ月、ようやく実装した。 documentRootPath = \"docs/entry\" blogTopUrl = \"https://blo…"
 indexSummary = "各種ファイルパスをコードに書いてたのを外に出そうと思って早一ヶ月、ようやく実装した。 documentRootPath = \"docs/entry\"\nblogTopUrl = \"https://blog.yappo.jp/\"\ndocumentBaseUrl = \"https://..."
-sourceSha256 = "20c026e2e69831ca5fab9a5ac19a521ab61440e2eabbf9ab84776e64b07ff87e"
-renderConfigSha256 = "749ac8d70bb832b594d62a3325ecc798fa676a3b244bbff2f7dcd692fe9878c7"
-navigationSha256 = "be796f2f78ea5bb5a947d7d51717ef9548f7fbdda492826c26d5dd97ff4d1232"
+sourceSha256 = "dbe856ece74fd79630481bceb13feaf0c587d56823740f8e7afa0374e362a9b3"
+renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
+navigationSha256 = "0ec524037c5f0464d8264db0deebba981e8c827aa75755bcab5d7954e1442d9b"
 generatorVersion = 2
-tags = [ ]
+tags = [ "pologen" ]
 
 
 

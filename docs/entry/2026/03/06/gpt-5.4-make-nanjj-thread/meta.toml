@@ -1,14 +1,14 @@
 publishDate = "2026-03-06 20:04:20"
-updateDate = "2026-03-06 21:07:21"
+updateDate = "2026-11-30 23:13:25"
 bodyMd5 = "9fe93df98e9dd763ab7c7bc9111ecf626ed4d148190b1563947a318bc366b188"
 title = "【悲報】Open AI の GPT-5.4 が出た から なんJ のクソスレを創作してもらったらしんみり大作が出来てしまい全米が泣いた？"
 summary = "以下のポストを見かけて「ほなワイも作ってもらおか」と思ってもらったら思いもよらぬものができたのでシェア。。 GPT5.4による人類最後の日のなんJスレ pic.twitter.com/Z7V0KJvt…"
 indexSummary = "以下のポストを見かけて「ほなワイも作ってもらおか」と思ってもらったら思いもよらぬものができたのでシェア。。 GPT5.4による人類最後の日のなんJスレ pic.twitter.com/Z7V0KJvtlf — さいぴ🐣 (saip) (@_saip_) March 5, 202..."
-sourceSha256 = "1d2277988296385cb6fa1c500b73e96dc5f94435dcdb412b9e89e9dd9fb09252"
-renderConfigSha256 = "456fe98dd7718a731c78a18501b219e6a23508fc888d04c7f6083f6e4f070003"
-navigationSha256 = "df09fd519c1424b83e09e2cf3f919e6d3a32a1becb91e39d83296b322259998b"
+sourceSha256 = "0095050d915dee2fe14f336903b50fa9abf4ac006e68016f12508f3b33635e0c"
+renderConfigSha256 = "b4ce5458e14209359c827c8db02d0e667e0cef2f1752e953914e1fa00bf8e8a7"
+navigationSha256 = "0d92f9b75eeeb91cdd756cb1af17ca2b92466b08443f009d11a986db8fac323f"
 generatorVersion = 2
-tags = [ ]
+tags = [ "ai", "misc" ]
 
 [[toc]]
     level = 2

@@ -1,4 +1,5 @@
 生成AI時代のOGP画像生成にはHeadless Browserは不要説
+tags: pologen, ai
 ここまでずっとBlog生成ツールの開発日誌ばっかだったけど、いい加減そろそろ普通のことでも描こうかと思って。
 
 ## TL;DR

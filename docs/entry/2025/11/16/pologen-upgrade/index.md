@@ -1,4 +1,5 @@
 Pologen で Tailwind CSS & daisy UI を使うようにしたよ！ Template Engine も変えたよ！！
+tags: pologen, css
 JJUG CCC 2025 Fall に行って意識が高まってたので [Pologen](https://github.com/yappo/Pologen) を色々と更新してたのでした。
 
 大きな課題としては

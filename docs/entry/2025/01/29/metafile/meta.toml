@@ -1,14 +1,14 @@
 publishDate = "2025-01-29 05:42:52"
-updateDate = "2025-01-29 05:42:52"
+updateDate = "2026-11-30 23:16:47"
 bodyMd5 = "5936dbfd1a5f3be9f774fa8967b76a69f6a4dce97cbe91865196bf4117f6b031"
 title = "meta.toml を実装"
 summary = "index.md ファイルに更新日時とかを書くダルダル運用だったけど、新しく index.md を追加したことを検知して publish date を自動で付与するようにした。 ついでに update…"
 indexSummary = "index.md ファイルに更新日時とかを書くダルダル運用だったけど、新しく index.md を追加したことを検知して publish date を自動で付与するようにした。 ついでに update date も検知して更新できるようにしといた。これで更新あれば HTML 生成..."
-sourceSha256 = "757cef97f0128bb5b8827b4f72d984b48a5d80ab9939b3f3a4260ea1126c4b69"
-renderConfigSha256 = "749ac8d70bb832b594d62a3325ecc798fa676a3b244bbff2f7dcd692fe9878c7"
-navigationSha256 = "67b124f618a8fcf1a96781eb2000f48c92abfa1caef9d9dc2dcb33e5a087471d"
+sourceSha256 = "c10611f73b4a61662bd60f4a698c4d2e329b0e5cdad1f925ecad7553437b51b8"
+renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
+navigationSha256 = "422a6d888592646f15bdf8cac15a0f3f788b1dff7a64028b1ab610d277b16995"
 generatorVersion = 2
-tags = [ ]
+tags = [ "pologen" ]
 
 
 

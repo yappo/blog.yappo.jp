@@ -47,3 +47,9 @@ recentEntryCount = 10
 "Pologen" = "https://github.com/yappo/Pologen"
 "Blog repository" = "https://github.com/yappo/blog.yappo.jp"
 Portfolio = "https://yappo-profile.yappogpt.chatgpt.site/"
+
+[archive]
+enabled = true
+
+[tags]
+enabled = true

@@ -1,14 +1,14 @@
 publishDate = "2025-11-19 06:25:45"
-updateDate = "2025-11-24 20:05:34"
+updateDate = "2026-11-30 23:15:14"
 bodyMd5 = "a4109a40f055da81aa5fba6f7478d089680e079518373a426670464d71709ab5"
 title = "ブログにサイドメニューを追加したよ！！"
 summary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだと…"
 indexSummary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだとSNS に投稿すると記事タイトルとか内容を一枚の画像にして共有してくれるあれある..."
-sourceSha256 = "c6917694a48384edc54f1e4b557b40761861d0eb3df61a98bb642a5a33cd8eb5"
-renderConfigSha256 = "456fe98dd7718a731c78a18501b219e6a23508fc888d04c7f6083f6e4f070003"
-navigationSha256 = "569eae02f1ba103dc5f427a67957df0b3b175e6968dd587fb647f76361f2b292"
+sourceSha256 = "ebe41ae21cf9f0951347aee8bc36f046d296dad90c26fa48fca1f0c8e5e629c2"
+renderConfigSha256 = "b4ce5458e14209359c827c8db02d0e667e0cef2f1752e953914e1fa00bf8e8a7"
+navigationSha256 = "741f56dd5fdf8feb38d8e976b9cfbcc2d34d40a93d7e4eb3f90e69ca755f22e2"
 generatorVersion = 2
-tags = [ ]
+tags = [ "pologen" ]
 
 [[toc]]
     level = 2

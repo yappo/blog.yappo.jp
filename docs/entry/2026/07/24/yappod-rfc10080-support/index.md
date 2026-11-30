@@ -1,4 +1,5 @@
 RF10080 の QUERY method を Yappod に実装しました
+tags: yappod, search, rfc
 
 これといって強い意志は無かったんですが先月[RFC10080](https://datatracker.ietf.org/doc/html/rfc10008)が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。
 

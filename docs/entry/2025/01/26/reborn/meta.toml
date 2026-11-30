@@ -1,14 +1,14 @@
 publishDate = "2025-01-26 23:00:00"
-updateDate = "2025-01-26 23:00:00"
+updateDate = "2026-11-30 23:17:33"
 bodyMd5 = "b453ecbfce0e0f218750096653f9121da4de5996b9d85bbe7095bb5bb03d74d8"
 title = "そろそろ再開します〜"
 summary = "前のサーバがめっちゃクラッシュしてずっと放置しすぎてたけど、そろぼち再開しようということでここに再開します。 note とか色々あるんだけど、やっぱエンジニアなら自前で CMS 作るよねー普通は。とい…"
 indexSummary = "前のサーバがめっちゃクラッシュしてずっと放置しすぎてたけど、そろぼち再開しようということでここに再開します。 note とか色々あるんだけど、やっぱエンジニアなら自前で CMS 作るよねー普通は。ということで作るところから始めよう。。。 まだコード書いてすらいないので stati..."
-sourceSha256 = "6fba910fa983e504651c99cd57040d6728d2de681829ec02294950669164028b"
-renderConfigSha256 = "749ac8d70bb832b594d62a3325ecc798fa676a3b244bbff2f7dcd692fe9878c7"
-navigationSha256 = "ad29d534b35ba5afea65b4b2b4b0bff836e17a9d6fe197306c3b2b525b52ea94"
+sourceSha256 = "77d1f4e270d22d88ae1315bfd4d60e49c3e49762cf85af48b66e284ce984c1a4"
+renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
+navigationSha256 = "e8087d66884d9ff133160146031cf7431f06b48c7865386d376edff7dd207e97"
 generatorVersion = 2
-tags = [ ]
+tags = [ "misc" ]
 
 
 

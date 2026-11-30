@@ -1,14 +1,14 @@
 publishDate = "2026-07-24 01:34:02"
-updateDate = "2026-07-24 01:34:02"
+updateDate = "2026-11-30 23:12:31"
 bodyMd5 = "13114613f94b8f365c0f30273521bb0c2daf02767f3b8f909e006f68ba0d871b"
 title = "RF10080 の QUERY method を Yappod に実装しました"
 summary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 img.png front server の検索AP…"
 indexSummary = "これといって強い意志は無かったんですが先月RFC10080が出たってことでせっかくなので Yappod に実装してみようと思って実装してみました。 img.png front server の検索APIなどが QUERY に対応してます。一旦後方互換のために POST でも動くよ..."
-sourceSha256 = "6e5629811507ddefcc363e6403ab2b90a4c5799fd619bb1665341774ded88ebb"
-renderConfigSha256 = "456fe98dd7718a731c78a18501b219e6a23508fc888d04c7f6083f6e4f070003"
-navigationSha256 = "dead93d3e9f2f7badfe1260be4256246913a91d474da96f80a8ddb3605d8f227"
+sourceSha256 = "eee31389131509a5469c60fb3350eedb85dee1528ed48d37ffc6eb9c92bb7383"
+renderConfigSha256 = "b4ce5458e14209359c827c8db02d0e667e0cef2f1752e953914e1fa00bf8e8a7"
+navigationSha256 = "1b9df397e947b55e881c41e2c305e72c7d807dc2b6813358eecdbd69e83c718b"
 generatorVersion = 2
-tags = [ ]
+tags = [ "yappod", "search", "rfc" ]
 
 [[toc]]
     level = 2

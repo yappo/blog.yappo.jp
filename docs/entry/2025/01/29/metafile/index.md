@@ -1,4 +1,5 @@
 meta.toml を実装
+tags: pologen
 index.md ファイルに更新日時とかを書くダルダル運用だったけど、新しく index.md を追加したことを検知して publish date を自動で付与するようにした。
 ついでに update date も検知して更新できるようにしといた。これで更新あれば HTML 生成するようにもできて省エネ仕様を作れるかな。
 

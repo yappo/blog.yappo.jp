@@ -1,14 +1,14 @@
 publishDate = "2025-01-27 19:10:00"
-updateDate = "2025-01-27 19:10:00"
+updateDate = "2026-11-30 23:16:57"
 bodyMd5 = "529516c596cab6e55c7c72a4eab9a62b07080923a694238ea370e0166a1034f9"
 title = "index.html と rss feed も生成できるようにした"
 summary = "一旦エントリーページを生成してトップページとフィード購読もできるようになった風味。 ちょっとコード雑すぎるから綺麗にせんとや。。。"
 indexSummary = "一旦エントリーページを生成してトップページとフィード購読もできるようになった風味。 ちょっとコード雑すぎるから綺麗にせんとや。。。"
-sourceSha256 = "3bf8d378e53ed6020f42287ed2752706235512d57ecee99bf26b0d98c25fcc63"
-renderConfigSha256 = "749ac8d70bb832b594d62a3325ecc798fa676a3b244bbff2f7dcd692fe9878c7"
-navigationSha256 = "48686c371ee17759ee30a8457d79ba379928d983443ca9bc16aa625ef94fa6cb"
+sourceSha256 = "57ea44293c03c46af37e32d5cf5c56c6074c43cd5950b4a4fb6290eb755dd78f"
+renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
+navigationSha256 = "90ff25225930b2c1cf7a6d4ef6376da679770c225229484af545a060be0efaae"
 generatorVersion = 2
-tags = [ ]
+tags = [ "pologen" ]
 
 
 

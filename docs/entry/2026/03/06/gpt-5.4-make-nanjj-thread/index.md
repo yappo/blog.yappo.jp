@@ -1,4 +1,5 @@
 【悲報】Open AI の GPT-5.4 が出た から なんJ のクソスレを創作してもらったらしんみり大作が出来てしまい全米が泣いた？
+tags: ai, misc
 
 以下のポストを見かけて「ほなワイも作ってもらおか」と思ってもらったら思いもよらぬものができたのでシェア。。
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">GPT5.4による人類最後の日のなんJスレ <a href="https://t.co/Z7V0KJvtlf">pic.twitter.com/Z7V0KJvtlf</a></p>&mdash; さいぴ🐣 (saip) (@_saip_) <a href="https://twitter.com/_saip_/status/2029706520179704100?ref_src=twsrc%5Etfw">March 5, 2026</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
