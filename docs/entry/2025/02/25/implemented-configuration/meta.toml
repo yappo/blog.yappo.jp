@@ -5,9 +5,9 @@ title = "config.toml を実装したよ"
 summary = "各種ファイルパスをコードに書いてたのを外に出そうと思って早一ヶ月、ようやく実装した。 documentRootPath = \"docs/entry\" blogTopUrl = \"https://blo…"
 indexSummary = "各種ファイルパスをコードに書いてたのを外に出そうと思って早一ヶ月、ようやく実装した。 documentRootPath = \"docs/entry\"\nblogTopUrl = \"https://blog.yappo.jp/\"\ndocumentBaseUrl = \"https://..."
 sourceSha256 = "dbe856ece74fd79630481bceb13feaf0c587d56823740f8e7afa0374e362a9b3"
-renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
-navigationSha256 = "0ec524037c5f0464d8264db0deebba981e8c827aa75755bcab5d7954e1442d9b"
-generatorVersion = 2
+renderConfigSha256 = "29c20d07435e044b867a6a23ebb01826249fd6d8ea4f89b6c96142a3b0e144f3"
+navigationSha256 = "a8c9bd0988a9b0887958b8fe3cc180b054c3d4f0117d00f4b1ab9f7dc560f83a"
+generatorVersion = 3
 tags = [ "pologen" ]
 
 

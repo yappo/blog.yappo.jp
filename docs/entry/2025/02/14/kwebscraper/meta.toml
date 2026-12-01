@@ -5,9 +5,9 @@ title = "KWebScraper - なんとなく Kotlin で Web::Scraper 実装してみ�
 summary = "ふと Kotlin で DSL を実装してみたくなって、なんか題材ないかなと思ったら Web::Scraper が丁度良さそうな粒度だったので作ってみた。 Perl だと同じ関数名でスコープごとに役割…"
 indexSummary = "ふと Kotlin で DSL を実装してみたくなって、なんか題材ないかなと思ったら Web::Scraper が丁度良さそうな粒度だったので作ってみた。 Perl だと同じ関数名でスコープごとに役割を変えていくって奴は local を使ってレキシカルスコープに絞ってコードリファ..."
 sourceSha256 = "0343dfd8217ef0f85bb2c715e8804e77be044554b5560683576441c86888ff5d"
-renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
+renderConfigSha256 = "29c20d07435e044b867a6a23ebb01826249fd6d8ea4f89b6c96142a3b0e144f3"
 navigationSha256 = "3dd472326377d317a5f292398c5d7a3e99d109dd657d0da66c30bc312365d2f8"
-generatorVersion = 2
+generatorVersion = 3
 tags = [ ]
 
 

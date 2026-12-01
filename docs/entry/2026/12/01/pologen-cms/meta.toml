@@ -1,0 +1,126 @@
+publishDate = "2026-12-01 09:30:05"
+updateDate = "2026-12-01 09:31:12"
+bodyMd5 = "441814a94c0d25620ca68f44eb88b2f683f1acf05d9bccbfeab25cee02e1167d"
+title = "自作BlogツールにCMSを実装した"
+summary = "自作Blogツールアドベントカレンダー1日目の Yappo です。 このブログのツール Pologen ですが、今までは CLI で Markdown をビルドするだけだったのですが、 YAPC のエ…"
+indexSummary = "自作Blogツールアドベントカレンダー1日目の Yappo です。 このブログのツール Pologen ですが、今までは CLI で Markdown をビルドするだけだったのですが、 YAPC のエントリ書くのにバリバリ書きやすい仕組みが欲しいなと思ってたらいつの間にかめちゃい..."
+sourceSha256 = "717429664e6332ad008ab18b6e9fd498272dedd859664b894e96b020c4bdc8ab"
+renderConfigSha256 = "311e7de8ec31845b1651a9498c3c6564f82f472f900f5e0f2945c5eafc68261d"
+navigationSha256 = "2ac8ac333b6e8db8a699c9c2a72116357b1fe427ba4d32f60be1cddb4430ad4f"
+generatorVersion = 3
+tags = [ "pologen" ]
+
+[[toc]]
+    level = 2
+    text = "使い方"
+    id = "heading-17c9e4160d4f0ab5"
+
+[[toc]]
+    level = 2
+    text = "機能概要"
+    id = "heading-09eb43c9428eaee9"
+
+[[toc]]
+    level = 2
+    text = "View mode"
+    id = "view-mode"
+
+[[toc]]
+    level = 2
+    text = "Edit mode"
+    id = "edit-mode"
+
+[[toc]]
+    level = 2
+    text = "Publish"
+    id = "publish"
+
+[[toc]]
+    level = 2
+    text = "git 処理"
+    id = "git"
+
+[[toc]]
+    level = 3
+    text = "git commit"
+    id = "git-commit"
+
+[[toc]]
+    level = 3
+    text = "git push"
+    id = "git-push"
+
+[[toc]]
+    level = 2
+    text = "おわりに"
+    id = "heading-d3076c9ecabd5c8d"
+
+[[images]]
+    sourcePath = "photo-414929cb-d68a-494b-9867-b2cc478364b5.png"
+    sourceSha256 = "2ba9d3d771748ff5be6aca7c20c88447548f4fa66bedc208cdfd069a19c7fe6b"
+    fullPath = "photo-414929cb-d68a-494b-9867-b2cc478364b5-full.png"
+    thumbPath = "photo-414929cb-d68a-494b-9867-b2cc478364b5-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-110bcba5-46bd-4742-bae3-6d97903047dd.png"
+    sourceSha256 = "c54db9adabdf78a7c48dfb38cd695937825e768fe7f41c1ab073daf7de01f540"
+    fullPath = "photo-110bcba5-46bd-4742-bae3-6d97903047dd-full.png"
+    thumbPath = "photo-110bcba5-46bd-4742-bae3-6d97903047dd-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-67803c08-ba7a-4620-b760-a7340211d4c2.png"
+    sourceSha256 = "33882e51e8c536b1df5e8a003cf401df73c36b7272c8e0f0ae228ab74b6f05f8"
+    fullPath = "photo-67803c08-ba7a-4620-b760-a7340211d4c2-full.png"
+    thumbPath = "photo-67803c08-ba7a-4620-b760-a7340211d4c2-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-66d432e0-b59a-4a21-9c9b-20fb0b696ec1.png"
+    sourceSha256 = "4e0ec9c8cb4bf5d82e54b5a87646e12bb098de1be5b1cbcda9c4cb1698340d29"
+    fullPath = "photo-66d432e0-b59a-4a21-9c9b-20fb0b696ec1-full.png"
+    thumbPath = "photo-66d432e0-b59a-4a21-9c9b-20fb0b696ec1-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-c220c24c-de91-47f9-9ceb-0cbcc30b765b.png"
+    sourceSha256 = "f7429ac61f4461ba4d46c42aea4bf76c874066e0cc91c15735bfb56e0d31ab0f"
+    fullPath = "photo-c220c24c-de91-47f9-9ceb-0cbcc30b765b-full.png"
+    thumbPath = "photo-c220c24c-de91-47f9-9ceb-0cbcc30b765b-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-555b9e8d-de65-4a96-ac4d-a59326b50e09.png"
+    sourceSha256 = "f96c9542173b01ed8afa5a48ac81db13a373216461fcd002f4cf3816e3682306"
+    fullPath = "photo-555b9e8d-de65-4a96-ac4d-a59326b50e09-full.png"
+    thumbPath = "photo-555b9e8d-de65-4a96-ac4d-a59326b50e09-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-9b973df9-8c53-4cc4-9d47-6bf8da22b695.png"
+    sourceSha256 = "642d485dcd2019f429c390495917d6c0d116289fa5f80bdfecad699f4f760867"
+    fullPath = "photo-9b973df9-8c53-4cc4-9d47-6bf8da22b695-full.png"
+    thumbPath = "photo-9b973df9-8c53-4cc4-9d47-6bf8da22b695-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-c0afd765-fad1-4f73-bcc9-ed96663f32cd.png"
+    sourceSha256 = "14fe677b1bee820d22ad9c88c255dd7b4e1033190cec3667fe0cef50174dddf4"
+    fullPath = "photo-c0afd765-fad1-4f73-bcc9-ed96663f32cd-full.png"
+    thumbPath = "photo-c0afd765-fad1-4f73-bcc9-ed96663f32cd-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-d0ff1f25-bbc6-4cc4-a7ea-99de8964b2dc.png"
+    sourceSha256 = "9f1368727c0a2ec51f4dc8f0a984f63012030e941121cbafb31431d2e31a46ab"
+    fullPath = "photo-d0ff1f25-bbc6-4cc4-a7ea-99de8964b2dc-full.png"
+    thumbPath = "photo-d0ff1f25-bbc6-4cc4-a7ea-99de8964b2dc-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"
+
+[[images]]
+    sourcePath = "photo-2864d5ab-655a-4e72-af0f-15544fec97a2.png"
+    sourceSha256 = "d3afa623b2fcb93fcc2e554b2ec94d3096ec48f3c7d1706d2f6875e487c47f51"
+    fullPath = "photo-2864d5ab-655a-4e72-af0f-15544fec97a2-full.png"
+    thumbPath = "photo-2864d5ab-655a-4e72-af0f-15544fec97a2-thumb.png"
+    configSha256 = "e3fd0762443dc5abc74c092ddb962d39ef9bbf34eb10013df893378f7e93da00"

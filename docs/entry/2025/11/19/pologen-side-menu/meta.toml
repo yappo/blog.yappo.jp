@@ -5,9 +5,9 @@ title = "ブログにサイドメニューを追加したよ！！"
 summary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだと…"
 indexSummary = "CSS Frameworkも取り入れてちょっとは見やすくなったのでいい気になってサイドメニューも追加してみたのでした。 あとOGP画像も対応です。 追加機能 OGP Image モダンな記事サイトだとSNS に投稿すると記事タイトルとか内容を一枚の画像にして共有してくれるあれある..."
 sourceSha256 = "ebe41ae21cf9f0951347aee8bc36f046d296dad90c26fa48fca1f0c8e5e629c2"
-renderConfigSha256 = "b4ce5458e14209359c827c8db02d0e667e0cef2f1752e953914e1fa00bf8e8a7"
-navigationSha256 = "741f56dd5fdf8feb38d8e976b9cfbcc2d34d40a93d7e4eb3f90e69ca755f22e2"
-generatorVersion = 2
+renderConfigSha256 = "311e7de8ec31845b1651a9498c3c6564f82f472f900f5e0f2945c5eafc68261d"
+navigationSha256 = "b4e62ed52df49881dd4118e29d1f3ed04ef8bd2a7321683eec56317d2194ab20"
+generatorVersion = 3
 tags = [ "pologen" ]
 
 [[toc]]

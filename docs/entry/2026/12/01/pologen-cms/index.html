@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>自作BlogツールにCMSを実装した - YappoLogs2</title>
+    <meta name="description" content="Yappoのブログだよ"/>
+    <link rel="icon" href="/favicon.png"/>
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://blog.yappo.jp/feed.xml"/>
+
+    <meta property="og:title" content="自作BlogツールにCMSを実装した"/>
+    
+        <meta property="og:description" content="自作Blogツールアドベントカレンダー1日目の Yappo です。 このブログのツール Pologen ですが、今までは CLI で Markdown をビルドするだけだったのですが、 YAPC のエ…"/>
+    
+    <meta property="og:image" content="https://blog.yappo.jp/entry/2026/12/01/pologen-cms/ogp.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="自作BlogツールにCMSを実装した"/>
+    
+        <meta name="twitter:description" content="自作Blogツールアドベントカレンダー1日目の Yappo です。 このブログのツール Pologen ですが、今までは CLI で Markdown をビルドするだけだったのですが、 YAPC のエ…"/>
+    
+    <meta name="twitter:image" content="https://blog.yappo.jp/entry/2026/12/01/pologen-cms/ogp.png"/>
+
+    <link rel="stylesheet" href="/entry/assets/pologen.css"/>     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css"/> 
+    <script src="/entry/assets/pologen.js"></script>     <script src="https://cdn.tailwindcss.com"></script> 
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans">
+<div class="min-h-screen flex flex-col">
+    <header class="border-b border-slate-800 bg-slate-900/50">
+        <div class="mx-auto w-full max-w-6xl px-4 py-6 flex items-center justify-between gap-4">
+            <div>
+                <a href="https://blog.yappo.jp/" class="text-xl font-semibold tracking-tight hover:text-slate-200 transition">
+                    YappoLogs2
+                </a>
+            </div>
+            <nav class="flex items-center gap-4 text-sm">
+                
+                    <a href="https://blog.yappo.jp/entry/tags/" class="text-slate-300 hover:text-white transition">Tags</a>
+                
+                
+                    <a href="https://blog.yappo.jp/entry/archive/" class="text-slate-300 hover:text-white transition">Archive</a>
+                
+            </nav>
+        </div>
+    </header>
+    <main class="flex-1">
+        <div data-testid="entry-layout" class="mx-auto w-full max-w-6xl px-4 py-10 flex flex-col lg:flex-row gap-8">
+            <article class="lg:w-2/3 space-y-8">
+                <div class="space-y-2">
+                    <p class="text-sm text-slate-400">Tue, 01 Dec 2026 09:30:05 JST</p>
+                    <h1 class="text-3xl md:text-4xl font-bold text-white leading-tight">自作BlogツールにCMSを実装した</h1>
+                    <div class="flex items-center gap-3 text-sm text-slate-300">
+                        <img src="https://pbs.twimg.com/profile_images/1770102954382831616/H3LXaTgp_normal.jpg"
+                             alt="Yappo"
+                             class="h-8 w-8 rounded-full border border-slate-700"/>
+                        <a href="https://x.com/yappo" class="hover:text-white transition">Yappo</a>
+                    </div>
+                    
+                        <div class="flex flex-wrap gap-2 pt-2">
+                        
+                            <a href="https://blog.yappo.jp/entry/tags/pologen/" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-sky-300 hover:border-slate-500 hover:text-sky-200 transition">#pologen</a>
+                        
+                        </div>
+                    
+                </div>
+                <div class="prose prose-invert max-w-none
+                    [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-6 [&_h2]:leading-tight
+                    [&_h3]:text-xl [&_h3]:md:text-2xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-4 [&_h3]:leading-snug
+                    [&_h4]:text-lg [&_h4]:md:text-xl [&_h4]:font-semibold [&_h4]:mt-6 [&_h4]:mb-3
+                    [&_h5]:text-base [&_h5]:font-semibold [&_h5]:mt-5 [&_h5]:mb-3
+                    [&_h6]:text-sm [&_h6]:font-semibold [&_h6]:mt-4 [&_h6]:mb-2
+                    [&_a]:text-sky-300 [&_a]:underline [&_a]:decoration-sky-400/70 [&_a]:underline-offset-4
+                    [&_a:hover]:text-sky-200 [&_a:hover]:decoration-2
+                    [&_a:visited]:text-violet-300 [&_a:visited]:decoration-violet-400/70
+                    [&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline-none [&_a:focus-visible]:ring-2 [&_a:focus-visible]:ring-sky-300 [&_a:focus-visible]:ring-offset-2 [&_a:focus-visible]:ring-offset-slate-950
+                    [&_ul]:list-disc [&_ul]:list-outside [&_ul]:pl-6 [&_ul>li]:my-2
+                    [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:pl-6 [&_ol>li]:my-2
+                    [&_li>ul]:mt-2 [&_li>ol]:mt-2">
+                    <p>自作Blogツールアドベントカレンダー1日目の Yappo です。</p><p>このブログのツール <a href="https://github.com/yappo/pologen/">Pologen</a> ですが、今までは CLI で Markdown をビルドするだけだったのですが、 YAPC のエントリ書くのにバリバリ書きやすい仕組みが欲しいなと思ってたらいつの間にかめちゃいい感じのものが出来ました。</p><p>YAPC::Tokyo 2026 に参加したおかげでこういうツールが産み出されるわけなので、やっぱりカンファレンスは開催されてた方が良い！カンファレンス駆動開発大事！！</p><p>Pologen 自体は、特段サーバを持たずに GitHub Pages のページ公開機能をフルに活用して管理しやすくブログを書いていけるツールというのを目指していたんですが、今まで IDE とか使って手で Markdown で書いてたのですが、まーディレクトリ作ったり色々作業が億劫になってきたので、いい加減サクサク書けるツールが欲しいなと思ってたところだったのでよかた。。</p><h2 id="heading-17c9e4160d4f0ab5">使い方</h2><pre><code class="language-sh">$ git clone git@github.com:yappo/Pologen.git
+$ cd Pologen
+$ ./pologen
+</code></pre><p>でおもむろにサーバとブラウザ起動できると思いますが、 clone したてだとブログのデータディレクトリもないので、適当なディレクトリを作ってそこに config.toml をおいてください。いったん Readme に書いてあるサンプルを置いてくれたら、あとは起動して設定変更画面あるからそこから設定変えると楽なはず。誰か他に使う人がいそうでかつ必要そうならブログセットアップ機能もつけるかも。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-414929cb-d68a-494b-9867-b2cc478364b5-full.png" data-alt="設定画面"><img src="./photo-414929cb-d68a-494b-9867-b2cc478364b5-thumb.png" alt="設定画面" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">設定画面</figcaption></figure><h2 id="heading-09eb43c9428eaee9">機能概要</h2><p>そんなに大層なことはなくって、ローカルにあるブログのデータリポジトリを操作して記事作成編集や設定変更を行える。内部的に Markdown で記事データは保存され管理されるので、公開する段階で既存の Pologen と同様に HTML にレンダリングして公開データを作成する。最後に git diff 確認して、その場で commit して push するところまで一気通貫で作業できる便利君です。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-110bcba5-46bd-4742-bae3-6d97903047dd-full.png" data-alt="全体概要図"><img src="./photo-110bcba5-46bd-4742-bae3-6d97903047dd-thumb.png" alt="全体概要図" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">全体概要図</figcaption></figure><p>push した後は普通の github の機能で勝手に公開される想定になってます。この辺もセットアップ機能で全自動設定したら便利だけどユーザーが付けば。</p><h2 id="view-mode">View mode</h2><p>起動した時は、公開しているブログとほぼほぼ同じ表示を行なっていて普通に操作することが出来ます。
+<span class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-67803c08-ba7a-4620-b760-a7340211d4c2-full.png" data-alt="試しに記事を表示してみた"><img src="./photo-67803c08-ba7a-4620-b760-a7340211d4c2-thumb.png" alt="試しに記事を表示してみた" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><span class="pologen-caption">試しに記事を表示してみた</span></span></p><h2 id="edit-mode">Edit mode</h2><p>記事新規作成や View mode で記事見てる時に編集ボタンを押すとおもむろに編集画面が立ち上がります。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-66d432e0-b59a-4a21-9c9b-20fb0b696ec1-full.png" data-alt="記事編集"><img src="./photo-66d432e0-b59a-4a21-9c9b-20fb0b696ec1-thumb.png" alt="記事編集" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">記事編集</figcaption></figure><p>実際に公開されるデザインでのプレビューをしながら記事を書けるので公開時のイメージをしながら書けて便利。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-c220c24c-de91-47f9-9ceb-0cbcc30b765b-full.png" data-alt="いまこれを書いてる様子"><img src="./photo-c220c24c-de91-47f9-9ceb-0cbcc30b765b-thumb.png" alt="いまこれを書いてる様子" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">いまこれを書いてる様子</figcaption></figure><p>プレビュー見ずに文字情報だけで集中したい時はプレビューボタン押したらオンオフ出来ます。</p><p>あと、めっちゃ細かいサイクルで下書きがローカルファイルに保存されてるので、うっかりしててもすぐに復帰できます。</p><p>下書きのボタンを押すと勝手に保存されてる記事一覧が出てきてすぐに再開できます。
+<span class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-555b9e8d-de65-4a96-ac4d-a59326b50e09-full.png" data-alt="うっかり八兵衛にやさしい！"><img src="./photo-555b9e8d-de65-4a96-ac4d-a59326b50e09-thumb.png" alt="うっかり八兵衛にやさしい！" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><span class="pologen-caption">うっかり八兵衛にやさしい！</span></span></p><h2 id="publish">Publish</h2><p>一通り作業が終わったら右上の記事生成ボタンを押すと保存場所の指定をして実際に HTML をレンダリングする処理が実行されます。</p><p>まだ、生成するだけなので git commit されないのでやり直しが効きます。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-9b973df9-8c53-4cc4-9d47-6bf8da22b695-full.png" data-alt="保存先設定ダイアログ"><img src="./photo-9b973df9-8c53-4cc4-9d47-6bf8da22b695-thumb.png" alt="保存先設定ダイアログ" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">保存先設定ダイアログ</figcaption></figure><h2 id="git">git 処理</h2><p>ということで、本当に本当に大丈夫そうだったら上部メニューの「差分」を押したら diff view が表示されます。ここ、名前不適切な気もするけどユーザが CLI で git 操作もできるのでどっちでもいいかなと思って。。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-c0afd765-fad1-4f73-bcc9-ed96663f32cd-full.png" data-alt="git diff view"><img src="./photo-c0afd765-fad1-4f73-bcc9-ed96663f32cd-thumb.png" alt="git diff view" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">git diff view</figcaption></figure><h3 id="git-commit">git commit</h3><p>ファイルをステージしてくとダイアログの下部に git commit のための UI が出てくるので、おもむろに commit log を書いてボタンを押します。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-d0ff1f25-bbc6-4cc4-a7ea-99de8964b2dc-full.png" data-alt="おもむろ"><img src="./photo-d0ff1f25-bbc6-4cc4-a7ea-99de8964b2dc-thumb.png" alt="おもむろ" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">おもむろ</figcaption></figure><h3 id="git-push">git push</h3><p>git commit 後は全自動で push されてきます。これであとは GitHub Pages の機能で世界中に Publis されるわけですね。</p><figure class="pologen-figure"><button type="button" class="pologen-image-thumb block" data-full-src="./photo-2864d5ab-655a-4e72-af0f-15544fec97a2-full.png" data-alt="いってこーい"><img src="./photo-2864d5ab-655a-4e72-af0f-15544fec97a2-thumb.png" alt="いってこーい" loading="lazy" class="max-w-full h-auto rounded-xl shadow-md my-4"></button><figcaption class="pologen-caption">いってこーい</figcaption></figure><h2 id="heading-d3076c9ecabd5c8d">おわりに</h2><p>Pologen の超革新的なアップデートの機能を紹介しました。本当に使う人が増えたら UI 気になるところ多いので真面目に直すけど、どうせ自分しか使わないのでこのままかな。きっと。</p><p>2日目はきっと誰かが書きます。</p>
+                </div>
+            </article>
+            <aside class="lg:w-1/3 space-y-4">
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <div class="flex items-center gap-3">
+                            <img src="https://pbs.twimg.com/profile_images/1770102954382831616/H3LXaTgp_normal.jpg"
+                                 alt="Yappo"
+                                 class="h-10 w-10 rounded-full border border-slate-700"/>
+                            <div>
+                                <p class="text-sm text-slate-400">Author</p>
+                                <a href="https://x.com/yappo" class="text-white font-semibold hover:text-slate-200 transition">Yappo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                    <div class="card bg-slate-900/60 border border-slate-800">
+                        <div class="card-body">
+                            <h3 class="card-title text-white text-base">Related posts</h3>
+                            <ul class="space-y-3 text-sm">
+                            
+                                <li>
+                                    <a href="https://blog.yappo.jp/entry/2025/12/31/generate-headlessless-ogp-image/" class="block text-slate-300 hover:text-white transition">生成AI時代のOGP画像生成にはHeadless Browserは不要説</a>
+                                    <p class="text-xs text-slate-500">Wed, 31 Dec 2025 21:28:10 JST</p>
+                                </li>
+                            
+                                <li>
+                                    <a href="https://blog.yappo.jp/entry/2025/11/24/update-structure/" class="block text-slate-300 hover:text-white transition">設定ファイルやクラス構造を諸々変えたよ</a>
+                                    <p class="text-xs text-slate-500">Mon, 24 Nov 2025 20:22:17 JST</p>
+                                </li>
+                            
+                                <li>
+                                    <a href="https://blog.yappo.jp/entry/2025/11/19/pologen-side-menu/" class="block text-slate-300 hover:text-white transition">ブログにサイドメニューを追加したよ！！</a>
+                                    <p class="text-xs text-slate-500">Wed, 19 Nov 2025 06:25:45 JST</p>
+                                </li>
+                            
+                            </ul>
+                        </div>
+                    </div>
+                
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <h3 class="card-title text-white text-base">Recent posts</h3>
+                        <ul class="space-y-2 text-sm" data-recent-posts="https://blog.yappo.jp/feed.xml" data-current-url="https://blog.yappo.jp/entry/2026/12/01/pologen-cms/">
+                            <li><a href="https://blog.yappo.jp/" class="text-slate-300 hover:text-white">記事一覧へ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <h3 class="card-title text-white text-base">Links</h3>
+                        <ul class="space-y-2 text-sm">
+                        
+                            <li>
+                                <a href="https://github.com/yappo" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">GitHub</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://x.com/yappo" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">X</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://github.com/yappo/Pologen" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Pologen</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://github.com/yappo/blog.yappo.jp" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Blog repository</a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://yappo-profile.yappogpt.chatgpt.site/" class="text-slate-300 hover:text-white transition" target="_blank" rel="noopener">Portfolio</a>
+                            </li>
+                        
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <h3 class="card-title text-white text-base">RSS</h3>
+                        <a href="https://blog.yappo.jp/feed.xml" class="text-slate-300 hover:text-white transition text-sm">Subscribe</a>
+                    </div>
+                </div>
+                
+                <div class="card bg-slate-900/60 border border-slate-800">
+                    <div class="card-body">
+                        <a
+                            href="https://x.com/intent/post?text=YappoLogs2+-+%E8%87%AA%E4%BD%9CBlog%E3%83%84%E3%83%BC%E3%83%AB%E3%81%ABCMS%E3%82%92%E5%AE%9F%E8%A3%85%E3%81%97%E3%81%9F%20https%3A%2F%2Fblog.yappo.jp%2Fentry%2F2026%2F12%2F01%2Fpologen-cms%2F"
+                            target="_blank"
+                            rel="noopener"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-black px-4 py-3 text-white text-xs font-semibold tracking-wide hover:bg-slate-900 transition focus-visible:outline focus-visible:outline-slate-300 w-full"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4"><path fill="currentColor" d="M18.244 2h3.308l-7.227 8.26L22 22h-6.843l-4.56-6.11L5.406 22H2.095l7.73-8.836L2 2h6.99l4.117 5.572zm-1.16 17.94h1.833L7.084 3.973H5.117z"/></svg>
+                            Share on X
+                        </a>
+                    </div>
+                </div>
+                
+                
+                    <div data-testid="toc-card" class="card bg-slate-900/60 border border-slate-800 lg:sticky lg:top-4">
+                        <div class="card-body">
+                            <h3 class="card-title text-white text-base">Table of contents</h3>
+                            <ul class="menu bg-transparent text-sm text-slate-300">
+                            
+                                
+                                    <li>
+                                        <a href="#heading-17c9e4160d4f0ab5" class="pologen-toc-link">使い方</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#heading-09eb43c9428eaee9" class="pologen-toc-link">機能概要</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#view-mode" class="pologen-toc-link">View mode</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#edit-mode" class="pologen-toc-link">Edit mode</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#publish" class="pologen-toc-link">Publish</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#git" class="pologen-toc-link">git 処理</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li class="ml-4">
+                                        <a href="#git-commit" class="pologen-toc-link">git commit</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li class="ml-4">
+                                        <a href="#git-push" class="pologen-toc-link">git push</a>
+                                    </li>
+                                
+                            
+                                
+                                    <li>
+                                        <a href="#heading-d3076c9ecabd5c8d" class="pologen-toc-link">おわりに</a>
+                                    </li>
+                                
+                            
+                            </ul>
+                        </div>
+                    </div>
+                
+            </aside>
+        </div>
+    </main>
+    <footer class="border-t border-slate-800 bg-slate-900/60">
+        <div class="mx-auto w-full max-w-6xl px-4 py-6 text-sm text-slate-400 flex items-center justify-between">
+            <span>© YappoLogs2</span>
+            <a href="https://x.com/yappo" class="hover:text-white transition">Yappo</a>
+        </div>
+    </footer>
+</div>
+<div
+  id="pologen-image-overlay"
+  class="hidden fixed inset-0 z-50 bg-black/80 items-center justify-center"
+>
+  <button
+    type="button"
+    id="pologen-image-overlay-close"
+    class="absolute top-4 right-4 text-white text-2xl"
+    aria-label="Close"
+  >
+    ×
+  </button>
+  <img
+    id="pologen-image-overlay-img"
+    src=""
+    alt=""
+    class="max-w-[90vw] max-h-[90vh] shadow-2xl"
+  />
+</div>
+</body>
+</html>

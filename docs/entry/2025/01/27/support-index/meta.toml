@@ -5,9 +5,9 @@ title = "index.html と rss feed も生成できるようにした"
 summary = "一旦エントリーページを生成してトップページとフィード購読もできるようになった風味。 ちょっとコード雑すぎるから綺麗にせんとや。。。"
 indexSummary = "一旦エントリーページを生成してトップページとフィード購読もできるようになった風味。 ちょっとコード雑すぎるから綺麗にせんとや。。。"
 sourceSha256 = "57ea44293c03c46af37e32d5cf5c56c6074c43cd5950b4a4fb6290eb755dd78f"
-renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
-navigationSha256 = "90ff25225930b2c1cf7a6d4ef6376da679770c225229484af545a060be0efaae"
-generatorVersion = 2
+renderConfigSha256 = "29c20d07435e044b867a6a23ebb01826249fd6d8ea4f89b6c96142a3b0e144f3"
+navigationSha256 = "a0b664d711ce7934d98c6a754938aeb49e68cb3f75b384b48c9e879b060cdb02"
+generatorVersion = 3
 tags = [ "pologen" ]
 
 

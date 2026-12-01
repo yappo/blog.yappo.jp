@@ -7,8 +7,19 @@
         <description>Yappoのブログだよ</description>
         <language>ja</language>
         
-            <pubDate>Mon, 30 Nov 2026 14:37:42 GMT</pubDate>
+            <pubDate>Tue, 01 Dec 2026 00:30:05 GMT</pubDate>
         
+        
+            <item>
+                <title>自作BlogツールにCMSを実装した</title>
+                <link>https://blog.yappo.jp/entry/2026/12/01/pologen-cms/</link>
+                <description/>
+                <content:encoded>
+自作Blogツールアドベントカレンダー1日目の Yappo です。 このブログのツール Pologen ですが、今までは CLI で Markdown をビルドするだけだったのですが、 YAPC のエントリ書くのにバリバリ書きやすい仕組みが欲しいなと思ってたらいつの間にかめちゃい...
+                </content:encoded>
+                <pubDate>Tue, 01 Dec 2026 00:30:05 GMT</pubDate>
+                <guid>https://blog.yappo.jp/entry/2026/12/01/pologen-cms/</guid>
+            </item>
         
             <item>
                 <title>YAPC::Tokyo 2026 に出演してきたのと感想とか #yapcjapan</title>

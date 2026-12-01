@@ -5,9 +5,9 @@ title = "設定ファイルやクラス構造を諸々変えたよ"
 summary = "meta.tomlの読み込みがおかしいなと思ったらktomlをだいぶ古いの使ってたので0.7.1にアップデート。 そして config.toml がだいぶ雑だったので構造化したのであった。。 あとは、…"
 indexSummary = "meta.tomlの読み込みがおかしいなと思ったらktomlをだいぶ古いの使ってたので0.7.1にアップデート。 そして config.toml がだいぶ雑だったので構造化したのであった。。 あとは、コード全体も Main.kt に固まりがちだったので DDD に倣って構成をガラ..."
 sourceSha256 = "82e12613c3f422647aa99904f82c921a5ece571d49880af3cf393a21388f74f2"
-renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
-navigationSha256 = "6a45c2d6a553e3838a01d7dba8f31dd88b4b498f4f1e266aee84cb82390567c7"
-generatorVersion = 2
+renderConfigSha256 = "29c20d07435e044b867a6a23ebb01826249fd6d8ea4f89b6c96142a3b0e144f3"
+navigationSha256 = "0e620dfb85fbdb6f7a5d00f1c17be8e036857a7d62156c41971c192899595b5d"
+generatorVersion = 3
 tags = [ "pologen" ]
 
 

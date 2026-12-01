@@ -5,9 +5,9 @@ title = "生成AI時代のOGP画像生成にはHeadless Browserは不要説"
 summary = "ここまでずっとBlog生成ツールの開発日誌ばっかだったけど、いい加減そろそろ普通のことでも描こうかと思って。 TL;DR なんだかんだで作るのが大変なOGP画像生成の実装を生成AIにやらせたら案外良い…"
 indexSummary = "ここまでずっとBlog生成ツールの開発日誌ばっかだったけど、いい加減そろそろ普通のことでも描こうかと思って。 TL;DR なんだかんだで作るのが大変なOGP画像生成の実装を生成AIにやらせたら案外良い感じに作れるかもね？と思いついて作ってみただけの日記。 OGP画像って作るのめん..."
 sourceSha256 = "c23a7b05280542666ef332798f55cc68edb35ed2d3f9114b11260cab2e3bbd98"
-renderConfigSha256 = "b4ce5458e14209359c827c8db02d0e667e0cef2f1752e953914e1fa00bf8e8a7"
-navigationSha256 = "8ee929316261b0bfb85246c20ab87a202b92be0ac5c0fd94ae2ef04fd8df6808"
-generatorVersion = 2
+renderConfigSha256 = "311e7de8ec31845b1651a9498c3c6564f82f472f900f5e0f2945c5eafc68261d"
+navigationSha256 = "03a0b64478c66d241a7491fa201e8077fb54bbcb0f5ae56b53fccdc988e95104"
+generatorVersion = 3
 tags = [ "pologen", "ai" ]
 
 [[toc]]

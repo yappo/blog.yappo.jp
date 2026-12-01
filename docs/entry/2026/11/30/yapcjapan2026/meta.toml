@@ -5,9 +5,9 @@ title = "YAPC::Tokyo 2026 に出演してきたのと感想とか #yapcjapan"
 summary = "はいみなさんこんにちは。 先週末に開催されていた YAPC::Tokyo 2026 で Yet Another Perl Computer は誰が作ってもよい ~ Z80 CPU で動く Perl V…"
 indexSummary = "はいみなさんこんにちは。 先週末に開催されていた YAPC::Tokyo 2026 で Yet Another Perl Computer は誰が作ってもよい ~ Z80 CPU で動く Perl VM を作る話 ~ by Yappo という題でブラウザ上で動く Z80 マシンの..."
 sourceSha256 = "832a4cc546a025d4d69cbf966868b88f843aa84deb3f8f78f53850594d8c09a5"
-renderConfigSha256 = "b4ce5458e14209359c827c8db02d0e667e0cef2f1752e953914e1fa00bf8e8a7"
+renderConfigSha256 = "311e7de8ec31845b1651a9498c3c6564f82f472f900f5e0f2945c5eafc68261d"
 navigationSha256 = "0182fcf920de5c3ecff08491ad7be86778753a5c52024216296bd1adca8b7f08"
-generatorVersion = 2
+generatorVersion = 3
 tags = [ "yapc", "yapcjapan", "perl", "z80", "z80perl", "chatgpt", "astra", "muse", "rubykaigi", "larrywall", "inao", "diary" ]
 
 [[toc]]

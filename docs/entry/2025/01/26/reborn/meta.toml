@@ -5,9 +5,9 @@ title = "そろそろ再開します〜"
 summary = "前のサーバがめっちゃクラッシュしてずっと放置しすぎてたけど、そろぼち再開しようということでここに再開します。 note とか色々あるんだけど、やっぱエンジニアなら自前で CMS 作るよねー普通は。とい…"
 indexSummary = "前のサーバがめっちゃクラッシュしてずっと放置しすぎてたけど、そろぼち再開しようということでここに再開します。 note とか色々あるんだけど、やっぱエンジニアなら自前で CMS 作るよねー普通は。ということで作るところから始めよう。。。 まだコード書いてすらいないので stati..."
 sourceSha256 = "77d1f4e270d22d88ae1315bfd4d60e49c3e49762cf85af48b66e284ce984c1a4"
-renderConfigSha256 = "721c6c29a02cd11e364adbc9255c2c3751176a700c101d58e9123addf03ef800"
+renderConfigSha256 = "29c20d07435e044b867a6a23ebb01826249fd6d8ea4f89b6c96142a3b0e144f3"
 navigationSha256 = "e8087d66884d9ff133160146031cf7431f06b48c7865386d376edff7dd207e97"
-generatorVersion = 2
+generatorVersion = 3
 tags = [ "misc" ]
 
 
